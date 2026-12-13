@@ -1,0 +1,47 @@
+1
+00:00:00,000 --> 00:00:03,100
+Captura + para Ubuntu. Del error al chat.
+
+2
+00:00:03,100 --> 00:00:06,600
+¿Envío gratis y un cargo de $ 4.500?
+
+3
+00:00:06,600 --> 00:00:10,600
+Activá el lápiz y sacá la captura.
+
+4
+00:00:10,600 --> 00:00:15,400
+Rodeá el importe que no corresponde.
+
+5
+00:00:15,400 --> 00:00:19,600
+Señalá el problema con una flecha.
+
+6
+00:00:19,600 --> 00:00:22,100
+Copiá la imagen y cerrá el editor.
+
+7
+00:00:22,100 --> 00:00:26,600
+Pegá la captura en el chat.
+
+8
+00:00:26,600 --> 00:00:28,600
+Para mostrar la secuencia, elegí video.
+
+9
+00:00:28,600 --> 00:00:31,600
+Elegí sistema, micrófono o ambos.
+
+10
+00:00:31,600 --> 00:00:34,400
+Grabamos dos tonos de prueba.
+
+11
+00:00:34,400 --> 00:00:36,800
+La copia con audio ya está guardada.
+
+12
+00:00:36,800 --> 00:00:40,000
+Probá Captura + en Ubuntu. Ejecutá ./install.sh desde el proyecto.

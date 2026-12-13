@@ -2,7 +2,7 @@
 
 ## Informar una vulnerabilidad
 
-Usá [Report a vulnerability en GitHub](https://github.com/lvloper/captura-plus/security/advisories/new) para enviar un informe privado al equipo del proyecto. Si la opción no aparece, pedí que se habilite el canal privado sin publicar los detalles del problema.
+Usá [Report a vulnerability en GitHub](https://github.com/lvloper/ubuntu-capture-plus/security/advisories/new) para enviar un informe privado al equipo del proyecto. Si la opción no aparece, pedí que se habilite el canal privado sin publicar los detalles del problema.
 
 Indicá la versión de Captura +, Ubuntu, GNOME y el tipo de sesión. Describí el impacto y los pasos mínimos para reproducirlo con una imagen o audio sintético. No incluyas capturas reales, grabaciones privadas, contraseñas, tokens ni registros sin revisar. Evitá informar vulnerabilidades mediante issues o pull requests públicos.
 

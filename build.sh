@@ -28,12 +28,18 @@ install -Dm 644 packaging/captura-plus.svg "$root/usr/share/icons/hicolor/scalab
 install -Dm 644 docs/images/PrtSc.png "$root/usr/share/captura-plus/ejemplo.png"
 { cat packaging/copyright; printf "\n"; cat LICENSE; } >"$doc/copyright"
 ln -s copyright "$doc/LICENSE"
-install -m 644 README.md CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md "$doc/"
+install -m 644 CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md "$doc/"
+# Keep stills and both languages offline without shipping the full video and GIF.
+for readme in README.md README.en.md; do
+    sed -e '/docs\/demo\/demo\.mp4/d' -e '/docs\/demo\/editor\.gif/d' "$readme" >"$doc/$readme"
+done
 install -d "$root/usr/share/metainfo" "$root/usr/share/man/man1"
 metadata=io.github.lvloper.capturaplus.metainfo.xml
 sed "s/@VERSION@/$version/g" "packaging/$metadata" >"$root/usr/share/metainfo/$metadata"
 sed "s/@VERSION@/$version/g" packaging/captura-plus.1 | gzip -n -9 >"$root/usr/share/man/man1/captura-plus.1.gz"
 install -d "$doc/docs/images"
+install -d "$doc/docs/demo"
+install -m 644 docs/demo/selector.png docs/demo/audio.png docs/demo/editor.png docs/demo/pegado.png "$doc/docs/demo/"
 install -m 644 docs/INSTALACION.md docs/PRUEBAS.md docs/PUBLICACION.md "$doc/docs/"
 install -m 644 docs/images/Editor.png docs/images/Estados.png docs/images/PrtSc.png "$doc/docs/images/"
 # Calculate KiB from file lengths, independently of the build filesystem.

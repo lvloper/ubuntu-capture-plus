@@ -22,15 +22,15 @@
     <binary>captura-plus</binary>
     <mediatype>image/png</mediatype>
   </provides>
-  <url type="homepage">https://github.com/lvloper/captura-plus</url>
-  <url type="bugtracker">https://github.com/lvloper/captura-plus/issues</url>
-  <url type="help">https://github.com/lvloper/captura-plus/blob/main/docs/INSTALACION.md</url>
-  <url type="vcs-browser">https://github.com/lvloper/captura-plus</url>
+  <url type="homepage">https://github.com/lvloper/ubuntu-capture-plus</url>
+  <url type="bugtracker">https://github.com/lvloper/ubuntu-capture-plus/issues</url>
+  <url type="help">https://github.com/lvloper/ubuntu-capture-plus/blob/main/docs/INSTALACION.md</url>
+  <url type="vcs-browser">https://github.com/lvloper/ubuntu-capture-plus</url>
   <screenshots>
     <screenshot type="default">
-      <caption>The annotation toolbar and a drawing over a sample screenshot</caption>
-      <caption xml:lang="es">La barra de herramientas y un dibujo sobre una captura de prueba</caption>
-      <image type="source" width="884" height="548">https://raw.githubusercontent.com/lvloper/captura-plus/main/docs/images/Editor.png</image>
+      <caption>An arrow and an ellipse point out a shipping charge in a sample order</caption>
+      <caption xml:lang="es">Una flecha y un óvalo señalan el costo de envío en un pedido de ejemplo</caption>
+      <image type="source" width="996" height="548">https://raw.githubusercontent.com/lvloper/ubuntu-capture-plus/main/docs/demo/editor.png</image>
     </screenshot>
   </screenshots>
   <releases>

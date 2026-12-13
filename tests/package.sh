@@ -24,6 +24,17 @@ test -x "$prefix/bin/captura-plus"
 test -s "$prefix/share/icons/hicolor/scalable/apps/captura-plus.svg"
 cmp docs/images/PrtSc.png "$prefix/share/captura-plus/ejemplo.png"
 test -s "$prefix/share/doc/captura-plus/copyright"
+doc="$prefix/share/doc/captura-plus"
+for readme in README.md README.en.md; do
+    test -s "$doc/$readme"
+    if grep -Eq 'docs/demo/[^)]*\.(mp4|gif|srt|jpg)' "$doc/$readme"; then
+        echo "Enlace a multimedia ausente en $readme." >&2
+        exit 1
+    fi
+done
+for image in selector audio editor pegado; do
+    cmp "docs/demo/$image.png" "$doc/docs/demo/$image.png"
+done
 lib="$prefix/lib/captura-plus"
 uuid=$(/usr/bin/python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["uuid"])' extension/metadata.json)
 ext="$prefix/share/gnome-shell/extensions/$uuid"

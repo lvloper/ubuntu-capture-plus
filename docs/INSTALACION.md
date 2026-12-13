@@ -4,7 +4,7 @@
 
 El archivo `_all.deb` contiene Python, JavaScript para GNOME Shell y recursos gráficos. APT instala las bibliotecas de Ubuntu para tu arquitectura. Las pruebas publicadas corresponden a amd64. Se necesita acceso a los repositorios de Ubuntu, incluidos los paquetes de Universe, si faltan dependencias.
 
-Descargá el paquete y, si querés comprobar su integridad, también `SHA256SUMS` de la misma [versión](https://github.com/lvloper/captura-plus/releases). En la carpeta de descarga ejecutá
+Si tenés el código fuente, podés [instalar desde la carpeta del proyecto](#instalar-desde-el-repositorio). Si ya tenés el paquete y `SHA256SUMS` de la misma versión, abrí una terminal en la carpeta de descarga y ejecutá
 
 ```sh
 sha256sum --check SHA256SUMS
@@ -29,8 +29,6 @@ Mientras tanto, abrí **Captura +** desde Aplicaciones, elegí **Editar un PNG**
 ### Instalar desde el repositorio
 
 ```sh
-git clone https://github.com/lvloper/captura-plus.git
-cd captura-plus
 ./install.sh
 ```
 
