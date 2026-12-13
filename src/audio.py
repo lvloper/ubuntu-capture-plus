@@ -95,7 +95,15 @@ def record(mode):
     sources = []
 
     def source(kind):
-        return sp.check_output(["pactl", "get-default-" + kind], text=True, timeout=3).strip()
+        try:
+            name = sp.check_output(["pactl", "get-default-" + kind], text=True, timeout=3).strip()
+        except (OSError, sp.SubprocessError) as error:
+            raise RuntimeError(
+                "No se pudo conectar al servicio de audio. Revisá la configuración de sonido."
+            ) from error
+        if not name:
+            raise RuntimeError("No hay una fuente de audio predeterminada.")
+        return name
 
     if mode & 1:
         sources.append(source("sink") + ".monitor")

@@ -5,6 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from types import SimpleNamespace as Event
+from unittest.mock import patch
 
 from app import start_dialog
 from editor import Editor, Gdk, GLib, Gtk, cairo
@@ -120,6 +121,18 @@ class Tools(unittest.TestCase):
         self.assertEqual(
             copy.read_bytes(), self.path.with_name("prueba - editada 2.png").read_bytes()
         )
+
+    def test_read_only_example_uses_pictures(self):
+        pictures = self.path.parent / "Imágenes"
+        pictures.mkdir()
+        with (
+            patch("editor.os.access", return_value=False),
+            patch("editor.GLib.get_user_special_dir", return_value=str(pictures)),
+        ):
+            self.window.save()
+        copy = pictures / "prueba - editada.png"
+        self.assertTrue(copy.is_file())
+        self.assertIn(str(copy), self.window.toast.get_text())
 
     def test_palette_and_width(self):
         popovers = []

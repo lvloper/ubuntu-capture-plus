@@ -246,15 +246,22 @@ class Editor(Gtk.Window):
 
     def save(self):
         try:
+            folder = self.path.parent
+            # The example installed under /usr/share/doc is read-only.
+            if not os.access(folder, os.W_OK | os.X_OK):
+                pictures = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_PICTURES)
+                folder = Path(pictures) if pictures and Path(pictures).is_dir() else Path.home()
             for i in range(1, 10000):
                 suffix = "" if i == 1 else f" {i}"
-                dest = self.path.with_name(f"{self.path.stem} - editada{suffix}.png")
+                dest = folder / f"{self.path.stem} - editada{suffix}.png"
                 try:
                     with dest.open("xb") as file:
                         self.result().write_to_png(file)
                 except FileExistsError:
                     continue
-                self.show_message("Guardada · " + dest.name)
+                self.show_message(
+                    "Guardada · " + (dest.name if folder == self.path.parent else str(dest))
+                )
                 return
             self.show_message("No quedan nombres libres para guardar una copia")
         except Exception as error:

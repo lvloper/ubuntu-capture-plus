@@ -64,7 +64,7 @@ Presioná **Impr Pant** (PrtSc o Print), elegí el área y activá el lápiz jun
 | Ctrl+Z / Ctrl+Shift+Z | | Deshacer / rehacer |
 | Esc | Cancelar | Cerrar sin copiar los cambios pendientes |
 
-El lápiz recuerda tu elección entre sesiones. GNOME guarda la captura original. Si tapás información sensible, compartí la **copia editada**. Revisá siempre el resultado antes de enviarlo.
+El lápiz recuerda tu elección entre sesiones. GNOME guarda la captura original. Si la carpeta de origen es de solo lectura, Ctrl+S guarda la copia en Imágenes o en tu carpeta personal y muestra la ruta. Si tapás información sensible, compartí la **copia editada**. Revisá siempre el resultado antes de enviarlo.
 
 ## Grabar video
 
