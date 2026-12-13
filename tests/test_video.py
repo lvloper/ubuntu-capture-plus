@@ -60,6 +60,24 @@ class Video(unittest.TestCase):
             saved=True,
         )
 
+    def test_invalid_audio_mix_is_localized_and_never_published(self):
+        self.create_video()
+        track = self.folder / "track"
+        track.write_bytes(bytes(192000))
+        expected = (
+            "El video con audio no es válido"
+            if i18n.LANGUAGE == "es"
+            else "The video with audio is invalid"
+        )
+        with (
+            tempfile.TemporaryDirectory(dir=self.folder) as tmp,
+            patch("audio.valid", return_value=False),
+            self.assertRaisesRegex(RuntimeError, expected),
+        ):
+            audio.mux(self.original, [track], Path(tmp))
+        self.assertFalse(list(self.folder.glob("*.mkv")))
+        self.assertTrue(video.valid(self.original))
+
     def test_audio_keeps_original_and_never_overwrites_a_copy(self):
         self.create_video()
         original = self.original.read_bytes()

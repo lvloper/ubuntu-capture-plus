@@ -87,7 +87,7 @@ def mux(video, tracks, directory):
         check=True,
     )
     if not valid(directory / "final.mkv"):
-        raise RuntimeError("El video con audio no es válido")
+        raise RuntimeError(tr("The video with audio is invalid", "El video con audio no es válido"))
     os.link(directory / "final.mkv", dest)
     return dest
 
