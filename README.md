@@ -1,80 +1,75 @@
 **English** | [Español](README.es.md)
 
-# Captura + for Ubuntu — Screenshot, annotate, paste
+# Captura + for Ubuntu — Take and edit screenshots like you do on Mac and Windows
 
-Open the Captura + screenshot editor straight from GNOME’s **Print Screen** menu. Point out the bug, press **Enter** to copy, then paste into chat with **Ctrl+V**. You can also record your screen with system audio and microphone input.
+**I couldn’t believe Ubuntu didn’t already have this.** I had to open another app just to draw an arrow on a screenshot. All I wanted was to press **Print Screen**, mark something up and paste the result.
 
-> **Vibe-coded with AI:** built quickly to solve a specific problem. Scope and limitations are documented below.
+So with help from **Astra 6.3**, I built **Captura +**, an extension for GNOME’s built-in screenshot tool. You can edit screenshots as soon as you take them and record your screen with system audio, your microphone or both.
 
-**[Download .deb](https://github.com/lvloper/ubuntu-capture-plus/releases)** · [Install on Ubuntu](#install-on-ubuntu) · [Shortcuts](#keyboard-shortcuts) · [Compatibility](#ubuntu-and-gnome-compatibility)
+> **Vibe-coded with AI** · Built quickly to solve a specific problem. Scope and limitations are documented below.
 
-[![Watch Captura + on Ubuntu. A red arrow points to a shipping charge on an order marked free shipping.](docs/demo/portada-en.jpg)](docs/demo/demo.mp4)
+**[Download for Ubuntu (.deb)](https://github.com/lvloper/ubuntu-capture-plus/releases/download/v0.2.1/captura-plus_0.2.1_all.deb)** · [Install](#install-on-ubuntu) · [Shortcuts](#keyboard-shortcuts) · [Compatibility](#ubuntu-and-gnome-compatibility)
+
+[![Captura + running on Ubuntu. A circle and an arrow point to the pencil that opens the editor after capture.](docs/demo/editor-en.gif)](docs/demo/demo.mp4)
 
 [Watch the 40-second demo](docs/demo/demo.mp4) · [English subtitles](docs/demo/demo.en.srt) · [Subtítulos en español](docs/demo/demo.es.srt)
 
-## Free shipping and a $4,500 delivery fee?
+## What changes when you press Print Screen?
 
-The sample order promises free shipping, but the total includes a delivery fee. One arrow on a screenshot shows both details together.
+| Feature | Standard Ubuntu | With Captura + |
+| --- | --- | --- |
+| Capture an area, a window or the whole screen | Yes | Yes |
+| Edit right after capture | No | Toggle the pencil with **E** |
+| Draw arrows, highlight, add text or cover details | No | In the editor toolbar |
+| Copy to the clipboard | Original screenshot | **Enter** copies the edited image and closes the editor |
+| Record the screen | Yes | Yes |
+| Audio for screen recordings | No audio | System audio, microphone, both or neither |
 
-- **Start with Print Screen.** The pencil next to the pointer button opens the editor after capture. Switch it off for regular screenshots. Your choice persists across sessions.
-- **Show where it went wrong.** Circle the charge, add an arrow and copy the result. Press **Ctrl+S** to keep a separate PNG.
-- **Show how it happened.** If the price changes at checkout, record the steps with the computer’s sound, your voice or both.
-
-## How to annotate a screenshot on Ubuntu
-
-1. Press **PrtSc**, choose an area and press **E** if the pencil is off. Press **Enter** to capture.
-2. Select the ellipse or arrow and drag over the image. The toolbar also has a pen, highlighter, rectangle, text tool and an opaque block for covering details.
-3. Press **Enter** to copy and close. Switch to your chat and press **Ctrl+V** to paste.
-
-[![Captura + screenshot editor circling a shipping fee and drawing a red arrow toward it.](docs/demo/editor.gif)](docs/demo/editor.png)
-
-[View the annotated screenshot](docs/demo/editor.png) · [See the image pasted into a test chat](docs/demo/pegado.png)
-
-## How to record your screen with audio on Ubuntu
-
-Press **PrtSc**, then **V** for video. Press **A** to cycle through *Off*, *System*, *Microphone* and *System + microphone*. Audio starts off each time you open the picker.
-
-| Screenshot · Pencil next to the pointer | Video · Both audio sources selected |
-| --- | --- |
-| ![GNOME screenshot picker with the pencil enabled](docs/demo/selector.png) | ![GNOME screen recorder with system sound and microphone enabled](docs/demo/audio.png) |
-
-Press **Enter** to start and use the GNOME recording indicator to stop. Captura + checks the file before confirming that it was saved. GNOME keeps the original. When the audio mix succeeds, you also get a copy with Vorbis audio and a filename ending in ` - with audio.mkv`.
-
-**Where are screen recordings saved?** Look for the screencast folder under Videos. The path depends on your desktop language and settings. The [recording guide in Spanish](docs/INSTALACION.md#encontrar-los-videos) includes a command to locate recent files.
-
-The demo is silent. We used test tones at 440 and 880 Hz and verified both in the saved mix. The animated waveforms are the test content we recorded.
+Compared with the built-in screenshot tool on Ubuntu 25.04 with GNOME 48 and no other extensions.
 
 ## Install on Ubuntu
 
-### From source
-
-Extract the project ZIP or open the repository folder. Run the installer as your regular user.
-
-```sh
-./install.sh
-```
-
-The script builds a Debian package, uses APT to install dependencies and requests activation on GNOME. Only APT needs sudo. No compiler or pip packages are required.
-
-### If you already have the .deb package
-
-Open a terminal in the download folder and run
+[Download the .deb package](https://github.com/lvloper/ubuntu-capture-plus/releases/download/v0.2.1/captura-plus_0.2.1_all.deb) and open a terminal in the folder where you saved it.
 
 ```sh
 sudo apt install ./captura-plus_0.2.1_all.deb
 ```
 
-The app follows your desktop language, with English and Spanish available. Other languages default to English. For GNOME integration, open **Captura + → Enable Print Screen** or run `captura-plus --enable` without sudo. If you don’t see the pencil, check `captura-plus --status`. GNOME may need you to sign out and back in once.
+Open **Captura + → Enable Print Screen** from Applications or run `captura-plus --enable` as your regular user. If the pencil doesn’t appear, check `captura-plus --status`. GNOME may need you to sign out and back in once.
 
-### Try the editor without enabling the extension
+Upgrading from a per-user install of 0.1.x? See the [migration guide](docs/INSTALACION.md#actualizar-desde-01x) to keep GNOME from loading the old copy.
+
+<details>
+<summary>Install from source or try the editor on its own</summary>
+
+Run the installer from the project folder as your regular user.
+
+```sh
+./install.sh
+```
+
+The script builds a Debian package, installs dependencies with APT and requests activation on GNOME. Only APT needs sudo. No compiler or pip packages are required.
+
+After installation you can open a PNG from Files, run `captura-plus --capture` or try the sample image without enabling the extension.
 
 ```sh
 captura-plus /usr/share/captura-plus/ejemplo.png
 ```
 
-You can also open a PNG from Files or run `captura-plus --capture` to take a screenshot through your desktop portal.
+[Installation and removal guide in Spanish](docs/INSTALACION.md)
 
-Upgrading from a per-user 0.1.x install? Follow the [migration guide](docs/INSTALACION.md#actualizar-desde-01x) so GNOME loads the right copy. The [installation and removal guide](docs/INSTALACION.md) is in Spanish.
+</details>
+
+## How to edit screenshots and record your screen with audio
+
+| Screenshot | Screen recording |
+| --- | --- |
+| ![The Captura + pencil next to the pointer button in GNOME](docs/demo/selector-en.png) | ![The audio selector with System and microphone selected](docs/demo/audio-en.png) |
+| Press **Print Screen**, turn on the pencil with **E** and take a screenshot. Captura + remembers your choice. | Press **Print Screen**, then **V**. Press **A** to cycle through audio sources. Audio starts off each time. |
+
+**To edit**, choose a tool and drag over the screenshot. Press **Ctrl+S** if you want a PNG copy. Press **Enter** to copy and close, then **Ctrl+V** to paste. [View the editor](docs/demo/editor-en.png) · [See the pasted image](docs/demo/pegado-en.png)
+
+**To record**, press **Enter** and use GNOME’s recording indicator to stop. Captura + checks the file before confirming that it was saved. GNOME keeps the original. When the audio mix succeeds, look for the copy ending in ` - with audio.mkv` in the screencast folder under Videos. [Find your recordings](docs/INSTALACION.md#encontrar-los-videos)
 
 ## Keyboard shortcuts
 
@@ -90,6 +85,8 @@ Upgrading from a per-user 0.1.x install? Follow the [migration guide](docs/INSTA
 | Esc | Cancel | Close without copying pending edits |
 
 ## Ubuntu and GNOME compatibility
+
+Captura + follows your desktop language. It supports English and Spanish and falls back to English.
 
 | Ubuntu | Tested on amd64 | Verified features |
 | --- | --- | --- |

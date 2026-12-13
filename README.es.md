@@ -1,80 +1,75 @@
 [English](README.md) | **Español**
 
-# Captura + para Ubuntu — De Impr Pant al chat con una flecha
+# Captura + para Ubuntu — Capturá y editá como en Mac y Windows
 
-Anotá una captura de pantalla desde **Impr Pant** en GNOME. Señalá el error, tocá **Enter** para copiar y pegá la imagen en el chat con **Ctrl+V**. También podés grabar la pantalla con audio del sistema y del micrófono.
+**Nunca entendí cómo Ubuntu todavía no tenía esto.** Para dibujar una simple flecha en una captura tenía que abrir otro programa. Yo quería apretar **Impr Pant**, marcar algo y pegar la imagen.
 
-> **Vibe-coded con IA:** creada rápidamente para resolver una necesidad concreta. El alcance y las limitaciones están documentados abajo.
+Así que, con la ayuda de **Astra 6.3**, creé **Captura +**, una extensión para el capturador de pantalla de GNOME. Ahora podés editar la captura apenas la sacás y grabar la pantalla con el sonido del sistema, tu micrófono o ambos.
 
-**[Descargar .deb](https://github.com/lvloper/ubuntu-capture-plus/releases)** · [Instalar en Ubuntu](#instalar-en-ubuntu) · [Atajos](#atajos-de-teclado) · [Compatibilidad](#compatibilidad-con-ubuntu-y-gnome)
+> **Vibe-coded con IA** · Creada rápidamente para resolver una necesidad concreta. El alcance y las limitaciones están documentados abajo.
 
-[![Demo de Captura + en Ubuntu. Una flecha señala un cargo de envío en un pedido que promete envío gratis.](docs/demo/portada-es.jpg)](docs/demo/demo.mp4)
+**[Descargar para Ubuntu (.deb)](https://github.com/lvloper/ubuntu-capture-plus/releases/download/v0.2.1/captura-plus_0.2.1_all.deb)** · [Instalación](#instalar-en-ubuntu) · [Atajos](#atajos-de-teclado) · [Compatibilidad](#compatibilidad-con-ubuntu-y-gnome)
+
+[![El editor de Captura + en Ubuntu. Un óvalo y una flecha señalan el lápiz que activa la edición al capturar.](docs/demo/editor.gif)](docs/demo/demo.mp4)
 
 [Ver la demo de 40 segundos](docs/demo/demo.mp4) · [Subtítulos en español](docs/demo/demo.es.srt) · [English subtitles](docs/demo/demo.en.srt)
 
-## ¿Envío gratis y un cargo de $4.500?
+## Qué cambia al apretar Impr Pant
 
-En el pedido de ejemplo, el total incluye un envío que debería ser gratis. Una captura con una flecha muestra las dos cosas juntas.
+| Función | Ubuntu sin extensiones | Con Captura + |
+| --- | --- | --- |
+| Capturar un área, una ventana o la pantalla | Sí | Sí |
+| Editar apenas sacás la captura | No | Activá el lápiz con **E** |
+| Dibujar flechas, resaltar, escribir o tapar datos | No | En la barra del editor |
+| Copiar al portapapeles | Captura original | **Enter** copia la imagen editada y cierra el editor |
+| Grabar la pantalla | Sí | Sí |
+| Elegir el audio de la grabación | Sin audio | Sistema, micrófono, ambos o sin audio |
 
-- **Capturá desde GNOME.** El lápiz junto al cursor abre el editor después de la captura. Si lo apagás, Captura + recuerda tu elección para la próxima sesión.
-- **Mostrá dónde está el problema.** Rodeá el importe, agregá una flecha y copiá la imagen. Si necesitás un archivo, guardá una copia en PNG con **Ctrl+S**.
-- **Mostrá cómo ocurre.** Si el precio cambia al avanzar, grabá los pasos con el sonido del sistema, tu voz o ambos.
-
-## Cómo anotar una captura de pantalla
-
-1. Presioná **Impr Pant** (PrtSc), elegí el área y activá el lápiz con **E** si está apagado. Tocá **Enter** para capturar.
-2. Elegí **Óvalo** o **Flecha** y arrastrá sobre la imagen. La barra también ofrece lápiz, resaltador, marco, texto y un bloque opaco para tapar datos.
-3. Tocá **Enter** para copiar y cerrar. Volvé a tu chat y pegá con **Ctrl+V**.
-
-[![El editor de Captura + rodea el importe de envío y dibuja una flecha roja en la captura.](docs/demo/editor.gif)](docs/demo/editor.png)
-
-[Ver la captura en el editor](docs/demo/editor.png) · [Ver el resultado pegado en el chat de prueba](docs/demo/pegado.png)
-
-## Cómo grabar la pantalla con audio en Ubuntu
-
-En el selector de **Impr Pant**, presioná **V** para pasar a video. Con **A** recorrés *Sin audio*, *Sistema*, *Micrófono* y *Sistema + micrófono*. Cada vez que abrís el selector, el audio empieza apagado.
-
-| Foto · El lápiz junto al cursor | Video · Las dos fuentes activadas |
-| --- | --- |
-| ![Selector de GNOME con el lápiz de edición encendido](docs/demo/selector.png) | ![Selector de grabación con Audio · Sistema + micrófono](docs/demo/audio.png) |
-
-Tocá **Enter** para empezar y usá el indicador de grabación de GNOME para detenerla. Captura + verifica el archivo antes de avisarte que se guardó. GNOME conserva el original. Si elegiste audio y la mezcla termina bien, se crea otra copia con audio Vorbis cuyo nombre termina en ` - con audio.mkv`.
-
-**¿Dónde quedan los videos?** Revisá la carpeta de grabaciones dentro de Videos. La ubicación cambia según el idioma y la configuración del escritorio. La [guía para encontrar tus videos](docs/INSTALACION.md#encontrar-los-videos) incluye un comando de búsqueda.
-
-La demo es muda. Para probar las dos entradas usamos tonos de 440 y 880 Hz y comprobamos que ambos estuvieran en la copia con audio. El gráfico de ondas es el contenido de prueba que grabamos.
+Comparación con el capturador de Ubuntu 25.04 en GNOME 48.
 
 ## Instalar en Ubuntu
 
-### Desde el código fuente
-
-Descomprimí el ZIP del proyecto o abrí la carpeta del repositorio. Ejecutá el instalador desde tu usuario habitual.
-
-```sh
-./install.sh
-```
-
-El script genera el paquete Debian, usa APT para instalar las dependencias y solicita la activación en GNOME. Solo APT necesita sudo. No hace falta compilar ni usar pip.
-
-### Si ya tenés el paquete .deb
-
-Abrí una terminal en la carpeta de descarga y ejecutá
+[Descargá el paquete .deb](https://github.com/lvloper/ubuntu-capture-plus/releases/download/v0.2.1/captura-plus_0.2.1_all.deb) y abrí una terminal en la carpeta donde lo guardaste.
 
 ```sh
 sudo apt install ./captura-plus_0.2.1_all.deb
 ```
 
-La app usa el idioma del escritorio. Está disponible en español e inglés y usa inglés si el idioma no tiene traducción. Para integrar el editor en GNOME, abrí **Captura + → Activar Impr Pant** o ejecutá `captura-plus --enable` sin sudo. Si todavía no aparece el lápiz, consultá `captura-plus --status`. GNOME puede necesitar que cierres sesión y vuelvas a entrar una vez.
+Abrí **Captura + → Activar Impr Pant** desde Aplicaciones o ejecutá `captura-plus --enable` con tu usuario. Si el lápiz todavía no aparece, revisá `captura-plus --status`. GNOME puede necesitar que cierres sesión y vuelvas a entrar una vez.
 
-### Probá el editor sin activar la extensión
+¿Ya usabas la versión 0.1.x? Revisá la [guía de actualización](docs/INSTALACION.md#actualizar-desde-01x) para evitar que GNOME cargue la copia anterior.
+
+<details>
+<summary>Instalar desde el código fuente o probar el editor por separado</summary>
+
+Desde la carpeta del proyecto, ejecutá el instalador con tu usuario habitual.
+
+```sh
+./install.sh
+```
+
+El script genera el paquete, instala las dependencias con APT y solicita la activación en GNOME. Solo APT necesita sudo. No hace falta compilar ni usar pip.
+
+Una vez instalado, podés abrir un PNG desde Archivos, usar `captura-plus --capture` o probar el editor con la imagen de ejemplo sin activar la extensión.
 
 ```sh
 captura-plus /usr/share/captura-plus/ejemplo.png
 ```
 
-También podés abrir un PNG desde Archivos o ejecutar `captura-plus --capture` para pedir una captura al portal de tu escritorio.
+[Guía de instalación y desinstalación](docs/INSTALACION.md)
 
-¿Venís de la instalación por usuario de 0.1.x? Seguí la [guía de actualización](docs/INSTALACION.md#actualizar-desde-01x) para que GNOME cargue la copia correcta. Consultá también [instalación y desinstalación](docs/INSTALACION.md).
+</details>
+
+## Cómo editar una captura o grabar la pantalla con audio
+
+| Captura de pantalla | Grabación de pantalla |
+| --- | --- |
+| ![El lápiz de Captura + a la izquierda del botón del cursor en GNOME](docs/demo/selector.png) | ![El selector de audio de Captura + con el sistema y el micrófono activados](docs/demo/audio.png) |
+| Apretá **Impr Pant**, activá el lápiz con **E** y sacá la captura. Captura + recuerda tu elección. | Apretá **Impr Pant** y después **V**. Con **A** elegís qué grabar. El audio empieza apagado cada vez. |
+
+**Para editar**, elegí una herramienta y arrastrá sobre la captura. Si querés guardar una copia en PNG, tocá **Ctrl+S**. Con **Enter** copiás y cerrás el editor. Pegá con **Ctrl+V**. [Ver el editor](docs/demo/editor.png) · [Ver la imagen pegada](docs/demo/pegado.png)
+
+**Para grabar**, tocá **Enter** y usá el indicador de GNOME para detener la grabación. Captura + verifica el archivo antes de avisarte que se guardó. GNOME conserva el original. Si elegiste audio y la mezcla se completa, vas a encontrar otra copia terminada en ` - con audio.mkv` en la carpeta de grabaciones dentro de Videos. [Encontrar tus videos](docs/INSTALACION.md#encontrar-los-videos)
 
 ## Atajos de teclado
 
@@ -90,6 +85,8 @@ También podés abrir un PNG desde Archivos o ejecutar `captura-plus --capture` 
 | Esc | Cancelar | Cerrar sin copiar cambios pendientes |
 
 ## Compatibilidad con Ubuntu y GNOME
+
+La interfaz usa el idioma del escritorio. Admite inglés y español, con inglés como alternativa.
 
 | Ubuntu | Entorno probado en amd64 | Funciones verificadas |
 | --- | --- | --- |

@@ -1,10 +1,10 @@
 1
 00:00:00,000 --> 00:00:03,100
-Captura + para Ubuntu. Del error al chat.
+Captura + para Ubuntu. Capturá y editá desde Impr Pant.
 
 2
 00:00:03,100 --> 00:00:06,600
-¿Envío gratis y un cargo de $ 4.500?
+Abrí el capturador de Ubuntu.
 
 3
 00:00:06,600 --> 00:00:10,600
@@ -12,36 +12,36 @@ Activá el lápiz y sacá la captura.
 
 4
 00:00:10,600 --> 00:00:15,400
-Rodeá el importe que no corresponde.
+Rodeá lo que querés mostrar.
 
 5
 00:00:15,400 --> 00:00:19,600
-Señalá el problema con una flecha.
+Señalá el lápiz con una flecha.
 
 6
 00:00:19,600 --> 00:00:22,100
-Copiá la imagen y cerrá el editor.
+Copiá la captura y cerrá el editor.
 
 7
 00:00:22,100 --> 00:00:26,600
-Pegá la captura en el chat.
+Pegá la imagen donde la necesites.
 
 8
 00:00:26,600 --> 00:00:28,600
-Para mostrar la secuencia, elegí video.
+Pasá de foto a video con V.
 
 9
 00:00:28,600 --> 00:00:31,600
-Elegí sistema, micrófono o ambos.
+Elegí el sistema, el micrófono o ambos.
 
 10
 00:00:31,600 --> 00:00:34,400
-Grabamos dos tonos de prueba.
+Grabá la pantalla con las dos entradas.
 
 11
 00:00:34,400 --> 00:00:36,800
-La copia con audio ya está guardada.
+Encontrá la copia con audio en Videos.
 
 12
 00:00:36,800 --> 00:00:40,000
-Probá Captura + en Ubuntu. Ejecutá ./install.sh desde el proyecto.
+Descargá el paquete .deb de Captura + en GitHub.

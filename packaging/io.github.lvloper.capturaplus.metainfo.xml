@@ -28,9 +28,9 @@
   <url type="vcs-browser">https://github.com/lvloper/ubuntu-capture-plus</url>
   <screenshots>
     <screenshot type="default">
-      <caption>An arrow and an ellipse point out a shipping charge in a sample order</caption>
-      <caption xml:lang="es">Una flecha y un óvalo señalan el costo de envío en un pedido de ejemplo</caption>
-      <image type="source" width="996" height="548">https://raw.githubusercontent.com/lvloper/ubuntu-capture-plus/main/docs/demo/editor.png</image>
+      <caption>The editor highlights the pencil that turns on editing after capture</caption>
+      <caption xml:lang="es">Una flecha y un círculo señalan el lápiz que activa la edición al capturar</caption>
+      <image type="source" width="996" height="548">https://raw.githubusercontent.com/lvloper/ubuntu-capture-plus/main/docs/demo/editor-en.png</image>
     </screenshot>
   </screenshots>
   <releases>

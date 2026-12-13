@@ -1,47 +1,47 @@
 1
 00:00:00,000 --> 00:00:03,100
-Captura + for Ubuntu. From bug to chat.
+Captura + for Ubuntu. Take and edit screenshots with Print Screen.
 
 2
 00:00:03,100 --> 00:00:06,600
-Free shipping and a $4,500 delivery fee? Press Print Screen.
+Open the Ubuntu screenshot tool.
 
 3
 00:00:06,600 --> 00:00:10,600
-Turn on the pencil and press Enter to take the screenshot.
+Turn on the pencil, then take a screenshot.
 
 4
 00:00:10,600 --> 00:00:15,400
-Use the ellipse tool to circle the unexpected charge.
+Circle the part you want to show.
 
 5
 00:00:15,400 --> 00:00:19,600
-Draw an arrow to point out the problem.
+Draw an arrow pointing to the pencil.
 
 6
 00:00:19,600 --> 00:00:22,100
-Press Enter to copy the edited image and close the editor.
+Copy the screenshot and close the editor.
 
 7
 00:00:22,100 --> 00:00:26,600
-Press Ctrl+V to paste the screenshot into a test chat.
+Paste the image wherever you need it.
 
 8
 00:00:26,600 --> 00:00:28,600
-To show a sequence of steps, press V in the screenshot tool.
+Switch to screen recording with V.
 
 9
 00:00:28,600 --> 00:00:31,600
-Press A to choose system audio, the microphone or both.
+Choose system audio, microphone or both.
 
 10
 00:00:31,600 --> 00:00:34,400
-We recorded two test tones, one on each input.
+Record both sources. The test uses two tones.
 
 11
 00:00:34,400 --> 00:00:36,800
-The copy with audio is saved. GNOME keeps the original.
+Find the copy with audio in Videos. GNOME keeps the original.
 
 12
 00:00:36,800 --> 00:00:40,000
-Try Captura + on Ubuntu. Run ./install.sh from the project folder.
+Download the Captura + .deb package from GitHub.

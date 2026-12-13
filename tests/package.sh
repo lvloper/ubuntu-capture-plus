@@ -35,6 +35,7 @@ for readme in README.md README.es.md; do
 done
 for image in selector audio editor pegado; do
     cmp "docs/demo/$image.png" "$doc/docs/demo/$image.png"
+    cmp "docs/demo/$image-en.png" "$doc/docs/demo/$image-en.png"
 done
 lib="$prefix/lib/captura-plus"
 uuid=$(/usr/bin/python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["uuid"])' extension/metadata.json)
