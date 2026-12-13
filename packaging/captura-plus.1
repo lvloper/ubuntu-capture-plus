@@ -1,44 +1,45 @@
-.TH CAPTURA-PLUS 1 "2026-12-13" "Captura + @VERSION@" "Comandos de usuario"
-.SH NOMBRE
-captura-plus \- anotar capturas y configurar la integración con GNOME
-.SH SINOPSIS
+.TH CAPTURA-PLUS 1 "2026-12-13" "Captura + @VERSION@" "User Commands"
+.SH NAME
+captura-plus \- annotate screenshots and set up GNOME integration
+.SH SYNOPSIS
 .B captura-plus
-.RI [ archivo.png ]
+.RI [ image.png ]
 .br
 .B captura-plus
 .RB [ \-\-capture " | " \-\-status " | " \-\-enable " | " \-\-disable " | " \-\-migrate " | " \-\-version ]
-.SH DESCRIPCIÓN
-Sin argumentos abre el menú de Captura +.
-Con un PNG abre directamente el editor.
-Presioná Enter para copiar y cerrar, Ctrl+S para guardar una copia junto
-al original y Esc para cerrar sin copiar.
-.SH OPCIONES
+.SH DESCRIPTION
+With no arguments, open the application menu.
+Pass a PNG file to open it directly in the editor.
+Press Enter to copy and close, Ctrl+S to save a separate copy,
+or Esc to close without copying.
+The interface follows the desktop language and supports English and Spanish.
+.SH OPTIONS
 .TP
 .B \-\-capture
-Solicita una captura mediante el portal del escritorio y abre el editor.
+Request an interactive screenshot through the desktop portal and open the editor.
 .TP
 .B \-\-status
-Consulta la integración con GNOME sin modificarla.
+Check GNOME integration without changing any settings.
 .TP
 .B \-\-enable
-Activa los controles de Impr Pant para tu usuario.
-En una sesión ya iniciada puede ser necesario volver a ingresar una vez.
+Enable Print Screen integration for the current user.
+You may need to sign out and back in once.
 .TP
 .B \-\-disable
-Desactiva la integración de tu usuario.
+Disable integration for the current user.
 .TP
 .B \-\-migrate
-Respalda los archivos de una instalación por usuario de la serie 0.1.
+Back up files from a per-user 0.1.x installation.
 .TP
 .B \-\-version
-Muestra la versión instalada.
-.SH ARCHIVOS
+Show the installed version.
+.SH FILES
 .TP
 .I ~/.config/captura-plus-no-edit
-Preferencia cuando el lápiz está apagado. Se respeta XDG_CONFIG_HOME.
+Records that the pencil is off. Respects XDG_CONFIG_HOME.
 .TP
 .I ~/.local/share/captura-plus/backups/
-Copias de respaldo creadas por la migración.
-.SH VÉASE TAMBIÉN
+Backups of migrated per-user installations.
+.SH SEE ALSO
 .BR gnome-extensions (1),
 .BR xdg-user-dir (1)

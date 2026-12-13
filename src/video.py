@@ -7,8 +7,10 @@ from pathlib import Path
 
 from gi.repository import Gio, GLib  # ty: ignore[missing-module-member]
 
+from i18n import tr
 
-def notify(title, body):
+
+def notify(title, body, *, saved=False):
     source = Gio.SettingsSchemaSource.get_default()
     schema = source.lookup("org.gnome.desktop.notifications", True) if source else None
     if not schema or Gio.Settings.new_full(schema, None, None).get_boolean("show-banners"):
@@ -26,11 +28,12 @@ def notify(title, body):
     gi.require_version("Gtk", "3.0")
     from gi.repository import Gtk  # ty: ignore[missing-module-member]
 
-    dialog = Gtk.MessageDialog(text=title, title="Captura +", buttons=Gtk.ButtonsType.CLOSE)
-    saved = title in ("Video guardado", "Video con audio guardado") and Path(body).is_file()
+    dialog = Gtk.MessageDialog(text=title, title="Captura +")
+    dialog.add_button(tr("Close", "Cerrar"), Gtk.ResponseType.CLOSE)
+    saved = saved and Path(body).is_file()
     if saved:
-        dialog.add_button("Abrir carpeta", 1)
-        dialog.add_button("Reproducir", 2)
+        dialog.add_button(tr("Open folder", "Abrir carpeta"), 1)
+        dialog.add_button(tr("Play", "Reproducir"), 2)
         dialog.format_secondary_text(Path(body).name)
     else:
         dialog.format_secondary_text(body)
@@ -44,7 +47,7 @@ def notify(title, body):
         try:
             Gio.AppInfo.launch_default_for_uri(target.absolute().as_uri(), None)
         except GLib.Error as error:
-            notify("No se pudo abrir el archivo", str(error))
+            notify(tr("Could not open the file", "No se pudo abrir el archivo"), str(error))
 
 
 def valid(path):
@@ -82,13 +85,19 @@ def check(path):
                 size = video.stat().st_size
                 time.sleep(0.4)
                 if size and size == video.stat().st_size and valid(video):
-                    notify("Video guardado", str(video))
+                    notify(tr("Video saved", "Video guardado"), str(video), saved=True)
                     return
             except OSError:
                 break
     notify(
-        "No se pudo confirmar el guardado del video",
-        path or "GNOME no devolvió un archivo de grabación.",
+        tr(
+            "Could not confirm that the video was saved",
+            "No se pudo confirmar el guardado del video",
+        ),
+        path
+        or tr(
+            "GNOME did not return a recording file.", "GNOME no devolvió un archivo de grabación."
+        ),
     )
 
 

@@ -8,6 +8,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import audio
+import i18n
 import video
 
 
@@ -44,13 +45,20 @@ class Video(unittest.TestCase):
     @patch("video.notify")
     def test_confirm_only_a_playable_file(self, notify):
         video.check(None)
-        self.assertIn("No se pudo", notify.call_args.args[0])
+        self.assertIn(
+            "No se pudo" if i18n.LANGUAGE == "es" else "Could not", notify.call_args.args[0]
+        )
+        self.assertFalse(notify.call_args.kwargs.get("saved"))
         self.original.write_bytes(b"broken")
         self.assertFalse(video.valid(self.original))
         self.original.unlink()
         self.create_video()
         video.check(str(self.original))
-        notify.assert_called_with("Video guardado", str(self.original))
+        notify.assert_called_with(
+            "Video guardado" if i18n.LANGUAGE == "es" else "Video saved",
+            str(self.original),
+            saved=True,
+        )
 
     def test_audio_keeps_original_and_never_overwrites_a_copy(self):
         self.create_video()
@@ -60,7 +68,8 @@ class Video(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=self.folder) as tmp:
             dest = audio.mux(self.original, [track], Path(tmp))
         self.assertTrue(video.valid(dest))
-        self.assertEqual(dest.name, "Prueba de grabación - con audio.mkv")
+        suffix = "con audio" if i18n.LANGUAGE == "es" else "with audio"
+        self.assertEqual(dest.name, f"Prueba de grabación - {suffix}.mkv")
         stream = subprocess.check_output(
             [
                 "ffprobe",
@@ -88,5 +97,7 @@ class Video(unittest.TestCase):
 
     @patch("audio.sp.check_output", return_value="output.monitor\n")
     def test_monitor_is_not_a_microphone(self, _command):
-        with self.assertRaisesRegex(RuntimeError, "micrófono"):
+        with self.assertRaisesRegex(
+            RuntimeError, "micrófono" if i18n.LANGUAGE == "es" else "microphone"
+        ):
             audio.record(2)

@@ -8,6 +8,8 @@ gi.require_version("Gdk", "3.0")
 gi.require_version("GdkPixbuf", "2.0")
 from gi.repository import Gdk, GdkPixbuf, Gtk  # ty: ignore[missing-module-member]
 
+from i18n import tr
+
 # Icons share a 24-unit view box and round caps.
 ICONS = {
     "Lápiz": '<path d="M4 15.5 15.9 3.6a2.5 2.5 0 0 1 3.6 0l.9.9a2.5 2.5 0 0 1 0 3.6L8.5 20 3 21zM14 5.5l4.5 4.5M4 15.5l4.5 4.5"/>',
@@ -96,12 +98,22 @@ class Toolbar(Gtk.HeaderBar):
         self.set_custom_title(self.row)
         self.buttons = {}
         group = None
-        for name in ("Lápiz", "Resaltar", "Flecha", "Marco", "Óvalo", "Texto", "Tapar"):
+        # Drawing commands and SVG keys keep the same names in every locale.
+        tools = {
+            "Lápiz": tr("Pen", "Lápiz"),
+            "Resaltar": tr("Highlighter", "Resaltar"),
+            "Flecha": tr("Arrow", "Flecha"),
+            "Marco": tr("Rectangle", "Marco"),
+            "Óvalo": tr("Ellipse", "Óvalo"),
+            "Texto": tr("Text", "Texto"),
+            "Tapar": tr("Cover", "Tapar"),
+        }
+        for name, label in tools.items():
             tool = Gtk.RadioButton.new_from_widget(group)
             tool.set_mode(False)
             tool.set_always_show_image(True)
             tool.set_image(icon(name, "#9acbff" if group is None else "#e1e6ef"))
-            describe(tool, name)
+            describe(tool, label)
             tool.connect("toggled", self._choose, name)
             self.row.add(tool)
             self.buttons[name] = tool
@@ -110,20 +122,27 @@ class Toolbar(Gtk.HeaderBar):
         self.swatch = make_button("Color", "Color", self._colors)
         self.swatch.set_image(icon("Color", self.color, 22))
         self.row.add(self.swatch)
-        self.stroke = make_button("Grosor", "Grosor · 5 px", self._width)
+        self.stroke = make_button("Grosor", self._width_tip(), self._width)
         self.row.add(self.stroke)
         self._separator()
-        self.undo = make_button("Deshacer", "Deshacer (Ctrl+Z)", editor.undo)
-        self.redo = make_button("Rehacer", "Rehacer (Ctrl+Shift+Z)", editor.again)
+        self.undo = make_button("Deshacer", tr("Undo (Ctrl+Z)", "Deshacer (Ctrl+Z)"), editor.undo)
+        self.redo = make_button(
+            "Rehacer", tr("Redo (Ctrl+Shift+Z)", "Rehacer (Ctrl+Shift+Z)"), editor.again
+        )
         self.row.add(self.undo)
         self.row.add(self.redo)
         self._separator()
-        self.row.add(make_button("Copiar", "Copiar (Ctrl+C)", editor.copy))
-        self.row.add(make_button("Guardar", "Guardar una copia (Ctrl+S)", editor.save))
-        done = make_button("Listo", "Copiar y cerrar (Enter)", editor.finish)
+        self.row.add(make_button("Copiar", tr("Copy (Ctrl+C)", "Copiar (Ctrl+C)"), editor.copy))
+        save = tr("Save a copy (Ctrl+S)", "Guardar una copia (Ctrl+S)")
+        self.row.add(make_button("Guardar", save, editor.save))
+        done = make_button(
+            "Listo", tr("Copy and close (Enter)", "Copiar y cerrar (Enter)"), editor.finish
+        )
         done.get_style_context().add_class("finish")
         self.row.add(done)
-        close = make_button("Cerrar", "Cerrar sin copiar (Esc)", editor.close)
+        close = make_button(
+            "Cerrar", tr("Close without copying (Esc)", "Cerrar sin copiar (Esc)"), editor.close
+        )
         close.get_style_context().add_class("cancel")
         close.set_valign(Gtk.Align.CENTER)
         self.pack_end(close)
@@ -156,7 +175,9 @@ class Toolbar(Gtk.HeaderBar):
         def choose(color):
             pop.popdown()
             if color is None:
-                chooser = Gtk.ColorChooserDialog(title="Elegir color", transient_for=self.editor)
+                chooser = Gtk.ColorChooserDialog(
+                    title=tr("Choose a color", "Elegir color"), transient_for=self.editor
+                )
                 chooser.set_use_alpha(False)
                 chooser.set_rgba(self.rgba())
                 ok = chooser.run() == Gtk.ResponseType.OK
@@ -171,18 +192,18 @@ class Toolbar(Gtk.HeaderBar):
             self.swatch.set_image(icon("Color", color, 22))
 
         colors = [
-            ("Rojo", "#ff545b"),
-            ("Naranja", "#ff973d"),
-            ("Amarillo", "#ffda43"),
-            ("Verde", "#32d886"),
-            ("Celeste", "#34c9ef"),
-            ("Azul", "#4185ff"),
-            ("Violeta", "#ad80fe"),
-            ("Rosa", "#ff70be"),
-            ("Blanco", "#ffffff"),
-            ("Gris", "#939cae"),
-            ("Negro", "#000000"),
-            ("Otro color…", None),
+            (tr("Red", "Rojo"), "#ff545b"),
+            (tr("Orange", "Naranja"), "#ff973d"),
+            (tr("Yellow", "Amarillo"), "#ffda43"),
+            (tr("Green", "Verde"), "#32d886"),
+            (tr("Light blue", "Celeste"), "#34c9ef"),
+            (tr("Blue", "Azul"), "#4185ff"),
+            (tr("Violet", "Violeta"), "#ad80fe"),
+            (tr("Pink", "Rosa"), "#ff70be"),
+            (tr("White", "Blanco"), "#ffffff"),
+            (tr("Gray", "Gris"), "#939cae"),
+            (tr("Black", "Negro"), "#000000"),
+            (tr("Custom color…", "Otro color…"), None),
         ]
         for i, (name, color) in enumerate(colors):
             b = make_button("Otro", name, lambda c=color: choose(c))
@@ -191,19 +212,22 @@ class Toolbar(Gtk.HeaderBar):
             grid.attach(b, i % 6, i // 6, 1, 1)
         pop = self._popover(self.swatch, grid)
 
+    def _width_tip(self):
+        return f"{tr('Stroke width', 'Grosor')} · {self.width} px"
+
     def _width(self):
         box = Gtk.Box(spacing=9, margin=12)
         slider = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 1, 40, 1)
         slider.set_value(self.width)
         slider.set_size_request(170, 36)
         slider.set_draw_value(False)
-        slider.get_accessible().set_name("Grosor en píxeles")
+        slider.get_accessible().set_name(tr("Stroke width in pixels", "Grosor en píxeles"))
         value = Gtk.Label(label=f"{self.width} px", width_chars=5)
 
         def change(scale):
             self.width = round(scale.get_value())
             value.set_text(f"{self.width} px")
-            describe(self.stroke, f"Grosor · {self.width} px")
+            describe(self.stroke, self._width_tip())
 
         slider.connect("value-changed", change)
         box.add(slider)

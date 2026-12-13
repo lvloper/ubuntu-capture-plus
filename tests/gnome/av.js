@@ -36,6 +36,10 @@ export default class QA extends Extension {
     const ext = Main.extensionManager.lookup(id);
     const ui = Main.screenshotUI;
     const c = ext.stateObj;
+    const labels =
+      GLib.getenv('LANGUAGE') === 'es'
+        ? ['Sin audio', 'Sistema', 'Micrófono', 'Sistema + micrófono']
+        : ['Off', 'System', 'Microphone', 'System + microphone'];
     const seat = (
       global.stage.context?.get_backend() ?? Clutter.get_default_backend()
     ).get_default_seat();
@@ -72,12 +76,7 @@ export default class QA extends Extension {
     let mode = 0;
     GLib.timeout_add(0, 38, () => {
       const s = (GLib.get_monotonic_time() - t0) / 1000000;
-      label.text =
-        'Captura +      ' +
-        ['Sin audio', 'Sistema', 'Micrófono', 'Sistema + micrófono'][mode] +
-        '     ' +
-        s.toFixed(2) +
-        ' s';
+      label.text = `Captura +      ${labels[mode]}     ${s.toFixed(2)} s`;
       mark.width = 10 + (s % 2) * 260;
       return true;
     });
@@ -102,6 +101,7 @@ export default class QA extends Extension {
       for (let step = 0; step < mode; step++) await press(Clutter.KEY_a);
       console.log('qa-test selected', c.mode, c.audio.label, ui._castButton.checked);
       if (c.mode !== mode || !ui._castButton.checked) throw new Error('audio choice');
+      if (c.audio.label !== `Audio · ${labels[mode]}`) throw new Error('audio label');
       await snap(`before${mode}`);
       await press(Clutter.KEY_Return);
       for (let i = 0; i < 85 && ui._screencastStarting; i++) await wait(140);

@@ -1,5 +1,10 @@
 # Cambios
 
+## 0.2.1
+
+- El editor, el menú de inicio, las notificaciones, la ayuda y la extensión de GNOME siguen el idioma del escritorio. Se incluyen español e inglés, con inglés como alternativa.
+- La guía principal está en inglés y enlaza a la edición en español. El paquete contiene los dos idiomas.
+
 ## 0.2.0
 
 - El paquete Debian incluye el editor independiente, un icono en Aplicaciones, integración con «Abrir con» para PNG y el comando `captura-plus`.

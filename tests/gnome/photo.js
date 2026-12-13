@@ -36,6 +36,11 @@ export default class QA extends Extension {
     const ext = Main.extensionManager.lookup(id);
     const ui = Main.screenshotUI;
     const c = ext.stateObj;
+    const pencilName =
+      GLib.getenv('LANGUAGE') === 'es'
+        ? 'Editar después de capturar (E)'
+        : 'Edit after capture (E)';
+    if (c.edit.accessible_name !== pencilName) throw new Error('pencil label');
     const seat = (
       global.stage.context?.get_backend() ?? Clutter.get_default_backend()
     ).get_default_seat();

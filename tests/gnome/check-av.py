@@ -17,9 +17,11 @@ def level(samples, hz):
     return abs(complex(c, s)) / len(wave)
 
 
-folder = Path.home() / "Videos" / "Screencasts"
-sources = sorted(folder.glob("*.webm"))
-mixed = sorted(folder.glob("*.mkv"))
+folder = Path.home() / "Videos"
+sources = sorted(folder.glob("*/*.webm"))
+mixed = sorted(folder.glob("*/*.mkv"))
+suffix = " - con audio.mkv" if os.getenv("LANGUAGE") == "es" else " - with audio.mkv"
+assert all(path.name.endswith(suffix) for path in mixed)
 missing_audio = os.getenv("CAPTURA_TEST_NO_AUDIO") == "1"
 assert (len(sources), len(mixed)) == ((1, 0) if missing_audio else (4, 3))
 frequencies = [()] if missing_audio else [(440, 880), (440,), (880,), ()]

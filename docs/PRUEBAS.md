@@ -1,5 +1,9 @@
 # Pruebas de Captura +
 
+## Idiomas en 0.2.1
+
+Ejecutá `LANGUAGE=en ./tests/run.sh` y `LANGUAGE=es ./tests/run.sh` para comprobar los dos idiomas. Las pruebas de integración admiten `CAPTURA_TEST_LANGUAGE=es tests/gnome/run.sh photo` y `CAPTURA_TEST_LANGUAGE=es tests/gnome/run.sh av`. Sin esa variable se prueban en inglés. La activación comprueba ambos idiomas.
+
 ## Cobertura de la versión 0.2.0
 
 El código se probó en amd64. Para 22.04, 24.04, 26.04 y 26.10 se utilizaron máquinas virtuales con Ubuntu Base y paquetes de los repositorios oficiales. En 25.04 se usó el GNOME del equipo de desarrollo en una sesión aislada. Las pruebas de integración usan Wayland, un monitor virtual y audio sintético. No requieren abrir ni grabar el escritorio real.

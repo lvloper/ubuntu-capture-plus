@@ -25,14 +25,14 @@ if [ "$1" = activation ] || [ "$1" = login ]; then
   gdbus wait --session --timeout 12 org.gnome.Shell
   sleep 2
   if [ "$1" = activation ]; then
-    captura-plus --status | grep 'Activá'
-    captura-plus --enable | grep 'Integración activa'
+    LANGUAGE=en captura-plus --status | grep 'Enable the pencil'
+    LANGUAGE=es captura-plus --enable | grep 'Integración activa'
   else
-    captura-plus --status | grep 'Integración activa'
+    LANGUAGE=en captura-plus --status | grep 'Integration active'
     captura-plus --disable
     sleep .5
-    captura-plus --status | grep 'Activá'
-    captura-plus --enable | grep 'Integración activa'
+    LANGUAGE=es captura-plus --status | grep 'Activá'
+    LANGUAGE=en captura-plus --enable | grep 'Integration active'
   fi
   gsettings get org.gnome.shell enabled-extensions | grep another@example.org | grep captura@leveloper.ar
   gsettings get org.gnome.shell disabled-extensions | grep keep-disabled@example.org

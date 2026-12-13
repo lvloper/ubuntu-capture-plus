@@ -8,7 +8,7 @@ Si tenés el código fuente, podés [instalar desde la carpeta del proyecto](#in
 
 ```sh
 sha256sum --check SHA256SUMS
-sudo apt install ./captura-plus_0.2.0_all.deb
+sudo apt install ./captura-plus_0.2.1_all.deb
 ```
 
 La suma detecta descargas incompletas o alteradas con respecto al archivo de referencia. Obtené ambos del proyecto. El paquete no agrega repositorios ni descarga actualizaciones en segundo plano.

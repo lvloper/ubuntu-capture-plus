@@ -6,7 +6,17 @@ import St from 'gi://St';
 import { Extension } from 'resource:///org/gnome/shell/extensions/extension.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 
-const modes = ['Sin audio', 'Sistema', 'Micrófono', 'Sistema + micrófono'];
+// Follow GNOME's ordered language preferences, including regional variants.
+const language = GLib.get_language_names()
+  .map((name) => name.toLowerCase().split(/[-_.@]/)[0])
+  .find((code) => ['en', 'es', 'c', 'posix'].includes(code));
+const tr = (english, spanish) => (language === 'es' ? spanish : english);
+const modes = [
+  tr('Off', 'Sin audio'),
+  tr('System', 'Sistema'),
+  tr('Microphone', 'Micrófono'),
+  tr('System + microphone', 'Sistema + micrófono'),
+];
 // GNOME uses SCREENSHOT_ONLY for portal requests, whose caller handles the result.
 const SCREENSHOT_ONLY = 2;
 
@@ -26,7 +36,10 @@ export default class Captura extends Extension {
       );
     } catch (error) {
       console.error(error);
-      Main.notifyError('Captura +', 'No se pudo iniciar el asistente de captura.');
+      Main.notifyError(
+        'Captura +',
+        tr('Could not start the capture helper.', 'No se pudo iniciar el asistente de captura.'),
+      );
       return null;
     }
   }
@@ -34,7 +47,12 @@ export default class Captura extends Extension {
   enable() {
     const ui = Main.screenshotUI;
     if (!ui?._panel || !ui._castButton || !ui._showPointerButtonContainer || !ui._showPointerButton)
-      throw new Error('Capturador incompatible con Captura +');
+      throw new Error(
+        tr(
+          'This screenshot tool is incompatible with Captura +.',
+          'Capturador incompatible con Captura +',
+        ),
+      );
     const preference = Gio.File.new_for_path(`${GLib.get_user_config_dir()}/captura-plus-no-edit`);
     this.ui = ui;
     this.mode = 0;
@@ -42,7 +60,7 @@ export default class Captura extends Extension {
     this.edit = new St.Button({
       style_class: ui._showPointerButton.style_class,
       icon_name: 'document-edit-symbolic',
-      accessible_name: 'Editar después de capturar (E)',
+      accessible_name: tr('Edit after capture (E)', 'Editar después de capturar (E)'),
       toggle_mode: true,
       checked: !preference.query_exists(null),
     });
@@ -52,7 +70,10 @@ export default class Captura extends Extension {
         else if (preference.query_exists(null)) preference.delete(null);
       } catch (e) {
         console.error(e);
-        Main.notifyError('Captura +', 'No se pudo recordar el estado del lápiz.');
+        Main.notifyError(
+          'Captura +',
+          tr('Could not save the pencil setting.', 'No se pudo recordar el estado del lápiz.'),
+        );
       }
     });
     const controls = ui._showPointerButtonContainer;

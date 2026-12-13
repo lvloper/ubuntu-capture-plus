@@ -11,6 +11,8 @@ from pathlib import Path
 
 from gi.repository import Gio, GLib  # ty: ignore[missing-module-member]
 
+from i18n import tr
+
 
 def gnome_image(start, response_time, pictures):
     """Find only a *new* GNOME screenshot matching the time of this request.
@@ -91,7 +93,12 @@ def capture():
             None,
         ).unpack()
         if handle != request:
-            raise RuntimeError("El portal devolvió una solicitud inesperada.")
+            raise RuntimeError(
+                tr(
+                    "The portal returned an unexpected request.",
+                    "El portal devolvió una solicitud inesperada.",
+                )
+            )
         # Give the user as much time as needed, but stop if the portal disappears.
         watcher = Gio.bus_watch_name_on_connection(
             bus, portal, Gio.BusNameWatcherFlags.NONE, None, lambda *_: loop.quit()
@@ -101,7 +108,12 @@ def capture():
         finally:
             Gio.bus_unwatch_name(watcher)
         if not result:
-            raise RuntimeError("Se cerró el portal de capturas. Volvé a intentarlo.")
+            raise RuntimeError(
+                tr(
+                    "The screenshot portal closed. Please try again.",
+                    "Se cerró el portal de capturas. Volvé a intentarlo.",
+                )
+            )
     finally:
         bus.signal_unsubscribe(sub)
     return portal_result(*result, started=started)
@@ -117,13 +129,21 @@ def portal_result(code, data, started=None):
             saved = gnome_image(started, time.time(), Path(pictures) if pictures else Path.home())
             if saved:
                 return saved
-        print("Captura cancelada o sin imagen.", file=sys.stderr)
+        print(
+            tr("Capture canceled or no image returned.", "Captura cancelada o sin imagen."),
+            file=sys.stderr,
+        )
         return None
     if code or not data.get("uri"):
         raise RuntimeError(
-            "El portal no entregó la captura. Revisá los permisos de captura de pantalla."
+            tr(
+                "The portal did not return a screenshot. Check your screen capture permissions.",
+                "El portal no entregó la captura. Revisá los permisos de captura de pantalla.",
+            )
         )
     path = Gio.File.new_for_uri(data["uri"]).get_path()
     if not path:
-        raise RuntimeError("El portal no entregó un archivo local.")
+        raise RuntimeError(
+            tr("The portal did not return a local file.", "El portal no entregó un archivo local.")
+        )
     return path

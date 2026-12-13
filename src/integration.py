@@ -10,6 +10,8 @@ from pathlib import Path
 
 from gi.repository import Gio, GLib  # ty: ignore[missing-module-member]
 
+from i18n import tr
+
 HERE = Path(__file__).resolve().parent
 # The Debian package places metadata next to the helpers. A checkout keeps a
 # single copy in extension/ to avoid diverging lists of supported versions.
@@ -51,10 +53,12 @@ def local_files():
 
 def migrate():
     if not (SYSTEM / "metadata.json").is_file() or not (SYSTEM / "extension.js").is_file():
-        raise RuntimeError("Instalá el .deb antes de migrar.")
+        raise RuntimeError(
+            tr("Install the .deb before migrating.", "Instalá el .deb antes de migrar.")
+        )
     files = local_files()
     if not files:
-        return "No hay copias de usuario para migrar."
+        return tr("No per-user installations to migrate.", "No hay copias de usuario para migrar.")
     parent = Path.home() / ".local/share/captura-plus/backups"
     parent.mkdir(mode=0o700, parents=True, exist_ok=True)
     backup = Path(tempfile.mkdtemp(prefix="0.1-", dir=parent))
@@ -63,9 +67,15 @@ def migrate():
             shutil.move(str(file), str(backup / file.name))
         except OSError as error:
             raise RuntimeError(
-                f"No se pudo mover {file}. Revisá las copias ya guardadas en {backup}. {error}"
+                tr(
+                    "Could not move {file}. Check the files already backed up in {backup}. {error}",
+                    "No se pudo mover {file}. Revisá las copias ya guardadas en {backup}. {error}",
+                ).format(file=file, backup=backup, error=error)
             ) from error
-    return f"Copia anterior guardada en {backup}. Cerrá sesión y volvé a entrar para cargar el paquete."
+    return tr(
+        "Previous installation backed up in {backup}. Log out and back in to load the package.",
+        "Copia anterior guardada en {backup}. Cerrá sesión y volvé a entrar para cargar el paquete.",
+    ).format(backup=backup)
 
 
 def shell_proxy():
@@ -99,7 +109,12 @@ def set_preference(settings, enabled):
     """Queue activation also when the running shell has not scanned a new .deb."""
     keys = ("enabled-extensions", "disabled-extensions")
     if not all(settings.is_writable(key) for key in keys):
-        raise RuntimeError("La administración del sistema bloqueó los cambios de extensiones.")
+        raise RuntimeError(
+            tr(
+                "Your system administrator has blocked extension changes.",
+                "La administración del sistema bloqueó los cambios de extensiones.",
+            )
+        )
     settings.delay()
     for key, include in zip(keys, (enabled, not enabled), strict=True):
         current = settings.get_strv(key)
@@ -108,7 +123,12 @@ def set_preference(settings, enabled):
         values = [*current, UUID] if include else [item for item in current if item != UUID]
         if not settings.set_strv(key, values):
             settings.revert()
-            raise RuntimeError("No se pudo cambiar la configuración de GNOME.")
+            raise RuntimeError(
+                tr(
+                    "Could not change GNOME settings.",
+                    "No se pudo cambiar la configuración de GNOME.",
+                )
+            )
     settings.apply()
     Gio.Settings.sync()
 
@@ -125,7 +145,10 @@ def integration(enable=None):
         proxy = shell_proxy()
         if not proxy:
             return (
-                "No hay una sesión de GNOME disponible. Podés editar un PNG o usar el portal de capturas de tu escritorio.",
+                tr(
+                    "No GNOME session is available. You can edit a PNG or use your desktop's screenshot portal.",
+                    "No hay una sesión de GNOME disponible. Podés editar un PNG o usar el portal de capturas de tu escritorio.",
+                ),
                 False,
                 enable is None,
             )
@@ -135,35 +158,64 @@ def integration(enable=None):
         if major not in METADATA["shell-version"] and enable is not False:
             return (
                 prefix
-                + "Esta versión no admite la integración con Impr Pant. Podés editar un PNG o usar el portal de capturas.",
+                + tr(
+                    "This version does not support Print Screen integration. You can edit a PNG or use the screenshot portal.",
+                    "Esta versión no admite la integración con Impr Pant. Podés editar un PNG o usar el portal de capturas.",
+                ),
                 False,
                 enable is None,
             )
         schema = Gio.SettingsSchemaSource.get_default().lookup("org.gnome.shell", True)
         if not schema:
-            return (prefix + "No se encontró la configuración de GNOME Shell.", False, False)
+            return (
+                prefix
+                + tr(
+                    "GNOME Shell settings were not found.",
+                    "No se encontró la configuración de GNOME Shell.",
+                ),
+                False,
+                False,
+            )
         settings = Gio.Settings.new_full(schema, None, None)
         info = extension_info(proxy)
         if enable is False:
             set_preference(settings, False)
-            return (prefix + "Integración desactivada para tu usuario.", False, True)
+            return (
+                prefix
+                + tr(
+                    "Integration disabled for your account.",
+                    "Integración desactivada para tu usuario.",
+                ),
+                False,
+                True,
+            )
         if (SYSTEM / "metadata.json").is_file() and local_files():
             return (
                 prefix
-                + "Hay una copia de usuario anterior. Ejecutá captura-plus --migrate para guardarla y usar el .deb.",
+                + tr(
+                    "An older per-user installation exists. Run captura-plus --migrate to back it up and use the .deb.",
+                    "Hay una copia de usuario anterior. Ejecutá captura-plus --migrate para guardarla y usar el .deb.",
+                ),
                 False,
                 enable is None,
             )
         if not info and not (SYSTEM / "metadata.json").is_file():
             return (
-                prefix + "Instalá el paquete para usar el lápiz y el audio en Impr Pant.",
+                prefix
+                + tr(
+                    "Install the package to use the pencil and audio controls in Print Screen.",
+                    "Instalá el paquete para usar el lápiz y el audio en Impr Pant.",
+                ),
                 False,
                 enable is None,
             )
         if settings.get_boolean("disable-user-extensions"):
             return (
                 prefix
-                + "El interruptor general está apagado. Habilitalo en Extensiones de GNOME y volvé a intentarlo.",
+                + tr(
+                    "Extensions are turned off. Turn on the main switch in GNOME Extensions and try again.",
+                    "El interruptor general está apagado. Habilitalo en Extensiones de GNOME y volvé a intentarlo.",
+                ),
                 False,
                 enable is None,
             )
@@ -185,31 +237,56 @@ def integration(enable=None):
         ):
             return (
                 prefix
-                + "Activación guardada. Cerrá sesión y volvé a entrar una vez para que GNOME cargue la extensión nueva.",
+                + tr(
+                    "Activation saved. Log out and back in once so GNOME can load the new extension.",
+                    "Activación guardada. Cerrá sesión y volvé a entrar una vez para que GNOME cargue la extensión nueva.",
+                ),
                 False,
                 True,
             )
         if info.get("state") == ACTIVE:
             return (
                 prefix
-                + "Integración activa. Presioná Impr Pant. Usá E para el lápiz y, en video, A para elegir el audio.",
+                + tr(
+                    "Integration active. Press Print Screen. Use E to toggle the pencil and A to choose audio in video mode.",
+                    "Integración activa. Presioná Impr Pant. Usá E para el lápiz y, en video, A para elegir el audio.",
+                ),
                 False,
                 True,
             )
         if info.get("state") == ERROR:
-            return (prefix + "Error al cargar la extensión. " + info.get("error", ""), False, False)
+            return (
+                prefix
+                + tr(
+                    "Could not load the extension. {error}", "Error al cargar la extensión. {error}"
+                ).format(error=info.get("error", "")),
+                False,
+                False,
+            )
         if selected:
             return (
                 prefix
-                + "GNOME todavía no activó la extensión. Revisá Extensiones o volvé a iniciar sesión.",
+                + tr(
+                    "GNOME has not enabled the extension yet. Check Extensions or log out and back in.",
+                    "GNOME todavía no activó la extensión. Revisá Extensiones o volvé a iniciar sesión.",
+                ),
                 False,
                 enable is None,
             )
         return (
             prefix
-            + "Activá el lápiz para editar capturas y el selector de audio para grabar videos con Impr Pant.",
+            + tr(
+                "Enable the pencil to edit screenshots and the audio selector to record videos with Print Screen.",
+                "Activá el lápiz para editar capturas y el selector de audio para grabar videos con Impr Pant.",
+            ),
             True,
             enable is None,
         )
     except (GLib.Error, OSError, RuntimeError) as exc:
-        return (f"No se pudo consultar GNOME. {exc}", False, False)
+        return (
+            tr("Could not query GNOME. {error}", "No se pudo consultar GNOME. {error}").format(
+                error=exc
+            ),
+            False,
+            False,
+        )

@@ -20,12 +20,13 @@ desktop="$prefix/share/applications/captura-plus.desktop"
 desktop-file-validate "$desktop"
 appstreamcli validate --no-net "$prefix/share/metainfo/io.github.lvloper.capturaplus.metainfo.xml"
 gzip -t "$prefix/share/man/man1/captura-plus.1.gz"
+gzip -t "$prefix/share/man/es/man1/captura-plus.1.gz"
 test -x "$prefix/bin/captura-plus"
 test -s "$prefix/share/icons/hicolor/scalable/apps/captura-plus.svg"
 cmp docs/images/PrtSc.png "$prefix/share/captura-plus/ejemplo.png"
 test -s "$prefix/share/doc/captura-plus/copyright"
 doc="$prefix/share/doc/captura-plus"
-for readme in README.md README.en.md; do
+for readme in README.md README.es.md; do
     test -s "$doc/$readme"
     if grep -Eq 'docs/demo/[^)]*\.(mp4|gif|srt|jpg)' "$doc/$readme"; then
         echo "Enlace a multimedia ausente en $readme." >&2
@@ -42,6 +43,8 @@ cmp "$ext/metadata.json" "$lib/metadata.json"
 cmp "$ext/extension.js" extension/extension.js
 cmp "$lib/VERSION" VERSION
 test "$(/usr/bin/python3 -BEs "$lib/app.py" --version)" = "Captura + $version"
+LANGUAGE=en /usr/bin/python3 -BEs "$lib/app.py" --help | grep -q 'Edit PNG screenshots'
+LANGUAGE=es /usr/bin/python3 -BEs "$lib/app.py" --help | grep -q 'Editá capturas PNG'
 if find "$prefix" \( -name '*.pyc' -o -name '*.webm' -o -name '.git*' -o -name '.env*' \) | grep -q .; then
     echo 'El paquete incluye archivos inesperados.' >&2
     exit 1

@@ -11,6 +11,7 @@ gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
 from gi.repository import Gdk, GLib, Gtk  # ty: ignore[missing-module-member]
 
+from i18n import tr
 from toolbar import CSS, Toolbar
 
 
@@ -90,6 +91,7 @@ class Editor(Gtk.Window):
         overlay = Gtk.Overlay()
         self.add(overlay)
         self.canvas = Gtk.DrawingArea(can_focus=True)
+        self.canvas.get_accessible().set_name(tr("Screenshot", "Captura de pantalla"))
         self.canvas.add_events(
             Gdk.EventMask.BUTTON_PRESS_MASK
             | Gdk.EventMask.BUTTON_RELEASE_MASK
@@ -177,11 +179,19 @@ class Editor(Gtk.Window):
         tool = self.bar.tool
         text = ""
         if tool == "Texto":
-            dialog = Gtk.Dialog(title="Texto", transient_for=self, modal=True)
-            dialog.add_buttons("Cancelar", Gtk.ResponseType.CANCEL, "Agregar", Gtk.ResponseType.OK)
-            entry = Gtk.Entry(
-                activates_default=True, margin=12, placeholder_text="Escribí tu texto"
+            dialog = Gtk.Dialog(title=tr("Text", "Texto"), transient_for=self, modal=True)
+            dialog.add_buttons(
+                tr("Cancel", "Cancelar"),
+                Gtk.ResponseType.CANCEL,
+                tr("Add", "Agregar"),
+                Gtk.ResponseType.OK,
             )
+            entry = Gtk.Entry(
+                activates_default=True,
+                margin=12,
+                placeholder_text=tr("Enter your text", "Escribí tu texto"),
+            )
+            entry.get_accessible().set_name(tr("Text", "Texto"))
             dialog.get_content_area().add(entry)
             dialog.set_default_response(Gtk.ResponseType.OK)
             dialog.show_all()
@@ -236,7 +246,7 @@ class Editor(Gtk.Window):
         clipboard = Gtk.Clipboard.get(Gdk.SELECTION_CLIPBOARD)
         clipboard.set_image(Gdk.pixbuf_get_from_surface(self.result(), 0, 0, self.w, self.h))
         clipboard.store()
-        self.show_message("Imagen copiada")
+        self.show_message(tr("Image copied", "Imagen copiada"))
 
     def finish(self):
         self.copy()
@@ -251,21 +261,27 @@ class Editor(Gtk.Window):
             if not os.access(folder, os.W_OK | os.X_OK):
                 pictures = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_PICTURES)
                 folder = Path(pictures) if pictures and Path(pictures).is_dir() else Path.home()
+            stem = f"{self.path.stem} - {tr('edited', 'editada')}"
             for i in range(1, 10000):
                 suffix = "" if i == 1 else f" {i}"
-                dest = folder / f"{self.path.stem} - editada{suffix}.png"
+                dest = folder / f"{stem}{suffix}.png"
                 try:
                     with dest.open("xb") as file:
                         self.result().write_to_png(file)
                 except FileExistsError:
                     continue
-                self.show_message(
-                    "Guardada · " + (dest.name if folder == self.path.parent else str(dest))
-                )
+                name = dest.name if folder == self.path.parent else str(dest)
+                self.show_message(f"{tr('Saved', 'Guardada')} · {name}")
                 return
-            self.show_message("No quedan nombres libres para guardar una copia")
+            self.show_message(
+                tr(
+                    "No file names left for a new copy",
+                    "No quedan nombres libres para guardar una copia",
+                )
+            )
         except Exception as error:
-            self.show_message(str(error))
+            message = tr("Could not save a copy", "No se pudo guardar una copia")
+            self.show_message(f"{message} · {error}")
 
     def key(self, _, event):
         if event.keyval in (Gdk.KEY_Return, Gdk.KEY_KP_Enter):

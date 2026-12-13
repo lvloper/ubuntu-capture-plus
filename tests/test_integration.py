@@ -3,13 +3,68 @@ import os
 import tempfile
 import time
 import unittest
+from contextlib import redirect_stderr, redirect_stdout
+from io import StringIO
 from pathlib import Path
 from unittest.mock import Mock, patch
 
 import cairo
 
+import app
+import i18n
 import integration
 import portal
+from i18n import tr
+
+
+class Launcher(unittest.TestCase):
+    def test_localized_help_and_invalid_argument(self):
+        for language, usage, filename, options, error in (
+            ("en", "usage: ", "file.png", "options:", "unrecognized arguments"),
+            ("es", "uso: ", "archivo.png", "opciones:", "argumentos desconocidos"),
+        ):
+            with self.subTest(language=language), patch.object(i18n, "LANGUAGE", language):
+                output = StringIO()
+                with (
+                    patch("sys.argv", ["captura-plus", "--help"]),
+                    redirect_stdout(output),
+                    self.assertRaises(SystemExit) as result,
+                ):
+                    app.parse_args()
+                self.assertEqual(result.exception.code, 0)
+                self.assertIn(usage + "captura-plus", output.getvalue())
+                self.assertIn(filename, output.getvalue())
+                self.assertIn(options, output.getvalue())
+                errors = StringIO()
+                with (
+                    patch("sys.argv", ["captura-plus", "--unknown"]),
+                    redirect_stderr(errors),
+                    self.assertRaises(SystemExit) as result,
+                ):
+                    app.parse_args()
+                self.assertEqual(result.exception.code, 2)
+                self.assertIn(error + ": --unknown", errors.getvalue())
+
+    def test_localized_launcher_buttons(self):
+        if not app.Gtk.init_check()[0]:
+            self.skipTest("Run tests/run.sh under Xvfb to check the launcher")
+        for language, labels in (
+            ("en", ["Edit a PNG…", "Capture and edit", "Enable Print Screen"]),
+            ("es", ["Editar un PNG…", "Capturar y editar", "Activar Impr Pant"]),
+        ):
+            with self.subTest(language=language), patch.object(i18n, "LANGUAGE", language):
+                dialog = app.start_dialog("GNOME 46 · Captura +", True)
+                try:
+                    buttons = [
+                        widget.get_label()
+                        for row in dialog.get_content_area().get_children()
+                        if isinstance(row, app.Gtk.Box)
+                        for widget in row.get_children()
+                        if isinstance(widget, app.Gtk.Button)
+                    ]
+                    self.assertEqual(buttons, labels)
+                finally:
+                    dialog.destroy()
 
 
 class Setup(unittest.TestCase):
@@ -52,8 +107,16 @@ class Setup(unittest.TestCase):
 
     def test_no_display(self):
         with patch.dict(os.environ, {}, clear=True):
-            self.assertTrue(integration.integration()[2])
-            self.assertFalse(integration.integration(True)[2])
+            for language, text in (
+                ("en", "No GNOME session"),
+                ("es", "No hay una sesión de GNOME"),
+            ):
+                with self.subTest(language=language), patch.object(i18n, "LANGUAGE", language):
+                    message, show_button, ok = integration.integration()
+                    self.assertTrue(ok)
+                    self.assertFalse(show_button)
+                    self.assertIn(text, message)
+                    self.assertFalse(integration.integration(True)[2])
 
     def test_migration_keeps_backup_and_preference(self):
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, {"HOME": tmp}):
@@ -77,7 +140,7 @@ class Setup(unittest.TestCase):
                 self.assertEqual(
                     next(backups.glob("*/captura-plus/editor.py")).read_text(), "personal"
                 )
-                self.assertIn("No hay", integration.migrate())
+                self.assertIn(tr("No per-user installations", "No hay"), integration.migrate())
 
 
 class Portal(unittest.TestCase):
@@ -85,7 +148,7 @@ class Portal(unittest.TestCase):
         self.assertEqual(
             portal.portal_result(0, {"uri": "file:///tmp/screen%201.png"}), "/tmp/screen 1.png"
         )
-        with self.assertRaisesRegex(RuntimeError, "archivo local"):
+        with self.assertRaisesRegex(RuntimeError, tr("local file", "archivo local")):
             portal.portal_result(0, {"uri": "https://example.org/remote.png"})
 
     def test_cancel_and_error(self):
@@ -117,7 +180,9 @@ class Portal(unittest.TestCase):
             patch.object(portal.Gio, "bus_get_sync", return_value=bus),
             patch.object(portal.Gio, "bus_watch_name_on_connection", side_effect=disappear),
             patch.object(portal.Gio, "bus_unwatch_name") as unwatch,
-            self.assertRaisesRegex(RuntimeError, "Se cerró el portal"),
+            self.assertRaisesRegex(
+                RuntimeError, tr("The screenshot portal closed", "Se cerró el portal")
+            ),
         ):
             portal.capture()
         unwatch.assert_called_once_with(42)

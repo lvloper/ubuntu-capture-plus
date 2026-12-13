@@ -1,119 +1,119 @@
-[English](README.en.md) | **Español**
+**English** | [Español](README.es.md)
 
-# Captura + para Ubuntu — De Impr Pant al chat con una flecha
+# Captura + for Ubuntu — Screenshot, annotate, paste
 
-Anotá una captura de pantalla desde **Impr Pant** en GNOME. Señalá el error, tocá **Enter** para copiar y pegá la imagen en el chat con **Ctrl+V**. También podés grabar la pantalla con audio del sistema y del micrófono.
+Open the Captura + screenshot editor straight from GNOME’s **Print Screen** menu. Point out the bug, press **Enter** to copy, then paste into chat with **Ctrl+V**. You can also record your screen with system audio and microphone input.
 
-> **Vibe-coded con IA:** creada rápidamente para resolver una necesidad concreta. El alcance y las limitaciones están documentados abajo.
+> **Vibe-coded with AI:** built quickly to solve a specific problem. Scope and limitations are documented below.
 
-**[Instalar en Ubuntu](#instalar-en-ubuntu)** · [Atajos](#atajos-de-teclado) · [Compatibilidad](#compatibilidad-con-ubuntu-y-gnome)
+**[Download .deb](https://github.com/lvloper/ubuntu-capture-plus/releases)** · [Install on Ubuntu](#install-on-ubuntu) · [Shortcuts](#keyboard-shortcuts) · [Compatibility](#ubuntu-and-gnome-compatibility)
 
-[![Demo de Captura + en Ubuntu. Una flecha señala un cargo de envío en un pedido que promete envío gratis.](docs/demo/portada-es.jpg)](docs/demo/demo.mp4)
+[![Watch Captura + on Ubuntu. A red arrow points to a shipping charge on an order marked free shipping.](docs/demo/portada-en.jpg)](docs/demo/demo.mp4)
 
-[Ver la demo de 40 segundos](docs/demo/demo.mp4) · [Subtítulos en español](docs/demo/demo.es.srt) · [English subtitles](docs/demo/demo.en.srt)
+[Watch the 40-second demo](docs/demo/demo.mp4) · [English subtitles](docs/demo/demo.en.srt) · [Subtítulos en español](docs/demo/demo.es.srt)
 
-## ¿Envío gratis y un cargo de $4.500?
+## Free shipping and a $4,500 delivery fee?
 
-En el pedido de ejemplo, el total incluye un envío que debería ser gratis. Una captura con una flecha muestra las dos cosas juntas.
+The sample order promises free shipping, but the total includes a delivery fee. One arrow on a screenshot shows both details together.
 
-- **Capturá desde GNOME.** El lápiz junto al cursor abre el editor después de la captura. Si lo apagás, Captura + recuerda tu elección para la próxima sesión.
-- **Mostrá dónde está el problema.** Rodeá el importe, agregá una flecha y copiá la imagen. Si necesitás un archivo, guardá una copia en PNG con **Ctrl+S**.
-- **Mostrá cómo ocurre.** Si el precio cambia al avanzar, grabá los pasos con el sonido del sistema, tu voz o ambos.
+- **Start with Print Screen.** The pencil next to the pointer button opens the editor after capture. Switch it off for regular screenshots. Your choice persists across sessions.
+- **Show where it went wrong.** Circle the charge, add an arrow and copy the result. Press **Ctrl+S** to keep a separate PNG.
+- **Show how it happened.** If the price changes at checkout, record the steps with the computer’s sound, your voice or both.
 
-## Cómo anotar una captura de pantalla
+## How to annotate a screenshot on Ubuntu
 
-1. Presioná **Impr Pant** (PrtSc), elegí el área y activá el lápiz con **E** si está apagado. Tocá **Enter** para capturar.
-2. Elegí **Óvalo** o **Flecha** y arrastrá sobre la imagen. La barra también ofrece lápiz, resaltador, marco, texto y un bloque opaco para tapar datos.
-3. Tocá **Enter** para copiar y cerrar. Volvé a tu chat y pegá con **Ctrl+V**.
+1. Press **PrtSc**, choose an area and press **E** if the pencil is off. Press **Enter** to capture.
+2. Select the ellipse or arrow and drag over the image. The toolbar also has a pen, highlighter, rectangle, text tool and an opaque block for covering details.
+3. Press **Enter** to copy and close. Switch to your chat and press **Ctrl+V** to paste.
 
-[![El editor de Captura + rodea el importe de envío y dibuja una flecha roja en la captura.](docs/demo/editor.gif)](docs/demo/editor.png)
+[![Captura + screenshot editor circling a shipping fee and drawing a red arrow toward it.](docs/demo/editor.gif)](docs/demo/editor.png)
 
-[Ver la captura en el editor](docs/demo/editor.png) · [Ver el resultado pegado en el chat de prueba](docs/demo/pegado.png)
+[View the annotated screenshot](docs/demo/editor.png) · [See the image pasted into a test chat](docs/demo/pegado.png)
 
-## Cómo grabar la pantalla con audio en Ubuntu
+## How to record your screen with audio on Ubuntu
 
-En el selector de **Impr Pant**, presioná **V** para pasar a video. Con **A** recorrés *Sin audio*, *Sistema*, *Micrófono* y *Sistema + micrófono*. Cada vez que abrís el selector, el audio empieza apagado.
+Press **PrtSc**, then **V** for video. Press **A** to cycle through *Off*, *System*, *Microphone* and *System + microphone*. Audio starts off each time you open the picker.
 
-| Foto · El lápiz junto al cursor | Video · Las dos fuentes activadas |
+| Screenshot · Pencil next to the pointer | Video · Both audio sources selected |
 | --- | --- |
-| ![Selector de GNOME con el lápiz de edición encendido](docs/demo/selector.png) | ![Selector de grabación con Audio · Sistema + micrófono](docs/demo/audio.png) |
+| ![GNOME screenshot picker with the pencil enabled](docs/demo/selector.png) | ![GNOME screen recorder with system sound and microphone enabled](docs/demo/audio.png) |
 
-Tocá **Enter** para empezar y usá el indicador de grabación de GNOME para detenerla. Captura + verifica el archivo antes de avisarte que se guardó. GNOME conserva el original. Si elegiste audio y la mezcla termina bien, se crea otra copia con audio Vorbis cuyo nombre termina en ` - con audio.mkv`.
+Press **Enter** to start and use the GNOME recording indicator to stop. Captura + checks the file before confirming that it was saved. GNOME keeps the original. When the audio mix succeeds, you also get a copy with Vorbis audio and a filename ending in ` - with audio.mkv`.
 
-**¿Dónde quedan los videos?** Revisá la carpeta de grabaciones dentro de Videos. La ubicación cambia según el idioma y la configuración del escritorio. La [guía para encontrar tus videos](docs/INSTALACION.md#encontrar-los-videos) incluye un comando de búsqueda.
+**Where are screen recordings saved?** Look for the screencast folder under Videos. The path depends on your desktop language and settings. The [recording guide in Spanish](docs/INSTALACION.md#encontrar-los-videos) includes a command to locate recent files.
 
-La demo es muda. Para probar las dos entradas usamos tonos de 440 y 880 Hz y comprobamos que ambos estuvieran en la copia con audio. El gráfico de ondas es el contenido de prueba que grabamos.
+The demo is silent. We used test tones at 440 and 880 Hz and verified both in the saved mix. The animated waveforms are the test content we recorded.
 
-## Instalar en Ubuntu
+## Install on Ubuntu
 
-### Desde el código fuente
+### From source
 
-Descomprimí el ZIP del proyecto o abrí la carpeta del repositorio. Ejecutá el instalador desde tu usuario habitual.
+Extract the project ZIP or open the repository folder. Run the installer as your regular user.
 
 ```sh
 ./install.sh
 ```
 
-El script genera el paquete Debian, usa APT para instalar las dependencias y solicita la activación en GNOME. Solo APT necesita sudo. No hace falta compilar ni usar pip.
+The script builds a Debian package, uses APT to install dependencies and requests activation on GNOME. Only APT needs sudo. No compiler or pip packages are required.
 
-### Si ya tenés el paquete .deb
+### If you already have the .deb package
 
-Abrí una terminal en la carpeta de descarga y ejecutá
+Open a terminal in the download folder and run
 
 ```sh
-sudo apt install ./captura-plus_0.2.0_all.deb
+sudo apt install ./captura-plus_0.2.1_all.deb
 ```
 
-Para integrar el editor en GNOME, abrí **Captura + → Activar Impr Pant** o ejecutá `captura-plus --enable` sin sudo. Si todavía no aparece el lápiz, consultá `captura-plus --status`. GNOME puede necesitar que cierres sesión y vuelvas a entrar una vez.
+The app follows your desktop language, with English and Spanish available. Other languages default to English. For GNOME integration, open **Captura + → Enable Print Screen** or run `captura-plus --enable` without sudo. If you don’t see the pencil, check `captura-plus --status`. GNOME may need you to sign out and back in once.
 
-### Probá el editor sin activar la extensión
+### Try the editor without enabling the extension
 
 ```sh
 captura-plus /usr/share/captura-plus/ejemplo.png
 ```
 
-También podés abrir un PNG desde Archivos o ejecutar `captura-plus --capture` para pedir una captura al portal de tu escritorio.
+You can also open a PNG from Files or run `captura-plus --capture` to take a screenshot through your desktop portal.
 
-¿Venís de la instalación por usuario de 0.1.x? Seguí la [guía de actualización](docs/INSTALACION.md#actualizar-desde-01x) para que GNOME cargue la copia correcta. Consultá también [instalación y desinstalación](docs/INSTALACION.md).
+Upgrading from a per-user 0.1.x install? Follow the [migration guide](docs/INSTALACION.md#actualizar-desde-01x) so GNOME loads the right copy. The [installation and removal guide](docs/INSTALACION.md) is in Spanish.
 
-## Atajos de teclado
+## Keyboard shortcuts
 
-| Tecla | En el selector de GNOME | En el editor |
+| Key | GNOME screenshot picker | Editor |
 | --- | --- | --- |
-| E | Alternar el lápiz | |
-| V | Alternar foto y video | |
-| A | Cambiar la fuente de audio en video | |
-| Enter | Capturar o iniciar la grabación | Copiar y cerrar |
-| Ctrl+C | | Copiar sin cerrar |
-| Ctrl+S | | Guardar una copia en PNG |
-| Ctrl+Z / Ctrl+Shift+Z | | Deshacer / rehacer |
-| Esc | Cancelar | Cerrar sin copiar cambios pendientes |
+| E | Toggle the pencil | |
+| V | Switch between image and video | |
+| A | Cycle through audio sources in video mode | |
+| Enter | Capture or start recording | Copy and close |
+| Ctrl+C | | Copy and keep editing |
+| Ctrl+S | | Save a new PNG |
+| Ctrl+Z / Ctrl+Shift+Z | | Undo / redo |
+| Esc | Cancel | Close without copying pending edits |
 
-## Compatibilidad con Ubuntu y GNOME
+## Ubuntu and GNOME compatibility
 
-| Ubuntu | Entorno probado en amd64 | Funciones verificadas |
+| Ubuntu | Tested on amd64 | Verified features |
 | --- | --- | --- |
-| 26.10 | GNOME 51 · Wayland | Impr Pant, editor, portapapeles, portal, video y audio |
-| 26.04 LTS | GNOME 50 · Wayland | Impr Pant, editor, portapapeles, portal, video y audio |
-| 25.04 | GNOME 48 · Wayland | Mismo recorrido desde el código fuente y grabación de la demo |
-| 24.04 LTS | GNOME 46 · Wayland | Impr Pant, editor, portapapeles, portal, video y audio |
-| 22.04 LTS | GTK 3 · Python 3.10 | Editor de PNG independiente |
+| 26.10 | GNOME 51 · Wayland | PrtSc, editor, clipboard, portal, video and audio |
+| 26.04 LTS | GNOME 50 · Wayland | PrtSc, editor, clipboard, portal, video and audio |
+| 25.04 | GNOME 48 · Wayland | Same workflow from source, including this demo |
+| 24.04 LTS | GNOME 46 · Wayland | PrtSc, editor, clipboard, portal, video and audio |
+| 22.04 LTS | GTK 3 · Python 3.10 | Standalone PNG editor |
 
-La extensión declara compatibilidad con GNOME Shell 46 a 51. Falta probar sesiones completas en 47 y 49, X11 y otras arquitecturas. El audio requiere PulseAudio o el servicio compatible de PipeWire. En GNOME 42 y otros escritorios podés editar PNG y usar **Capturar y editar** si hay un portal compatible. La integración de Impr Pant y video requiere GNOME compatible. [Detalle de las pruebas](docs/PRUEBAS.md).
+The extension targets GNOME Shell 46–51. Full sessions on 47 and 49, X11 and other architectures remain unverified. Audio requires PulseAudio or PipeWire’s PulseAudio service. On GNOME 42 or other desktops, you can edit PNGs and use **Capture and edit** with a compatible portal. The PrtSc and video controls require a supported GNOME Shell. [Test details in Spanish](docs/PRUEBAS.md).
 
-### Archivos y privacidad
+### Files and privacy
 
-Captura + procesa los archivos en tu equipo y no incluye telemetría ni funciones de subida. GNOME conserva la captura original. **Ctrl+S** guarda una copia al lado del original o, si la carpeta es de solo lectura, en Imágenes o tu carpeta personal. Si tapás datos sensibles, revisá y compartí solo la copia editada. El historial del portapapeles puede conservar imágenes anteriores.
+Captura + processes files on your computer and includes no telemetry or upload feature. GNOME keeps the original screenshot. **Ctrl+S** saves a copy beside it, falling back to Pictures or your home folder if the source directory is read-only. If you cover sensitive details, review and share only the edited copy. Clipboard history may retain earlier images.
 
-## Desarrollo y licencia
+## Development and license
 
-Para generar el paquete y verificar su suma sin instalarlo, ejecutá
+To build the package and verify its checksum without installing, run
 
 ```sh
 ./build.sh
 (cd dist && sha256sum --check SHA256SUMS)
 ```
 
-[Cómo contribuir](CONTRIBUTING.md) · [Seguridad](SECURITY.md) · [Historial de cambios](CHANGELOG.md)
+[Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · Project guides are in Spanish.
 
-[Captura +](https://github.com/lvloper/ubuntu-capture-plus) y sus colaboradores · [GNU GPL versión 3 o posterior](LICENSE) · Metadatos AppStream bajo [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+[Captura +](https://github.com/lvloper/ubuntu-capture-plus) contributors · [GNU GPL version 3 or later](LICENSE) · AppStream metadata under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).

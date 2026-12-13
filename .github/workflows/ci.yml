@@ -97,4 +97,6 @@ jobs:
           gh release create "$GITHUB_REF_NAME" dist/*.deb dist/SHA256SUMS \
             --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes \
             --title "Captura + $GITHUB_REF_NAME" \
-            --notes "Instalá el .deb con APT y abrí Captura + desde Aplicaciones. Consultá el README para activar Impr Pant y migrar desde 0.1.x."
+            --notes "Install the .deb with APT and open Captura + from Applications. See the README to enable Print Screen or upgrade from 0.1.x.
+
+          Instalá el .deb con APT y abrí Captura + desde Aplicaciones. Consultá el README para activar Impr Pant o actualizar desde 0.1.x."

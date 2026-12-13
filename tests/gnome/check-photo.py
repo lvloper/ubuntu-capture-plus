@@ -4,7 +4,7 @@ from pathlib import Path
 from PIL import Image, ImageChops
 
 folder = Path.home()
-orig = Image.open(sorted((folder / "Screenshots").glob("*.png"))[-1]).convert("RGB")
+orig = Image.open(sorted(folder.glob("*/*.png"))[-1]).convert("RGB")
 result = Image.open(folder / "clipboard.png").convert("RGB")
 print("image", orig.size, "clipboard", result.size)
 assert orig.size == result.size
