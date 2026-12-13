@@ -247,7 +247,7 @@ class Editor(Gtk.Window):
     def save(self):
         try:
             folder = self.path.parent
-            # The example installed under /usr/share/doc is read-only.
+            # The example installed under /usr/share is read-only.
             if not os.access(folder, os.W_OK | os.X_OK):
                 pictures = GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_PICTURES)
                 folder = Path(pictures) if pictures and Path(pictures).is_dir() else Path.home()
