@@ -1,0 +1,32 @@
+#!/bin/bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Only inside the disposable, unprivileged Docker containers used by CI.
+set -euo pipefail
+test -f /.dockerenv
+export DEBIAN_FRONTEND=noninteractive LANG=C.UTF-8
+. /etc/os-release
+desktop=()
+if [[ "$VERSION_ID" != 22.04 ]]; then
+  desktop=(gnome-shell gjs xdg-desktop-portal-gnome dbus-daemon pipewire
+    pipewire-pulse wireplumber gstreamer1.0-pipewire gstreamer1.0-plugins-good
+    libgl1-mesa-dri gnome-session-bin)
+fi
+apt-get update -qq
+apt-get install -y --no-install-recommends ./dist/captura-plus_*_all.deb \
+  xvfb xauth python3-pil fonts-dejavu-core "${desktop[@]}"
+test "$(captura-plus --version)" = "Captura + $(cat VERSION)"
+test -r /usr/share/captura-plus/ejemplo.png
+useradd --create-home --shell /bin/bash tester
+export CAPTURA_TEST_INSTALLED=1 LIBGL_ALWAYS_SOFTWARE=1
+runuser -u tester -- ./tests/run.sh
+if [[ "$VERSION_ID" != 22.04 ]]; then
+  mkdir -p /run/dbus
+  dbus-uuidgen --ensure=/etc/machine-id
+  dbus-daemon --system --fork --nopidfile
+  for test in activation photo portal av av-failure; do
+    runuser -u tester -- ./tests/gnome/run.sh "$test"
+  done
+fi
+apt-get purge -y captura-plus
+test ! -e /usr/bin/captura-plus
+test ! -e /usr/share/gnome-shell/extensions/captura@leveloper.ar/extension.js

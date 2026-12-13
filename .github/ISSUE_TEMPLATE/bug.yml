@@ -1,0 +1,35 @@
+name: Informar un error
+description: Un problema reproducible con el editor, el selector o el paquete.
+title: "[Error] "
+body:
+  - type: markdown
+    attributes:
+      value: Usá ejemplos sintéticos. Quitá datos personales de cualquier adjunto. Para vulnerabilidades usá el canal de SECURITY.md.
+  - type: input
+    id: versions
+    attributes:
+      label: Versiones de Ubuntu, GNOME y Captura +
+      placeholder: Ubuntu 24.04, GNOME 46, Captura + 0.2.0
+    validations:
+      required: true
+  - type: dropdown
+    id: session
+    attributes:
+      label: Sesión gráfica
+      options:
+        - Wayland
+        - X11
+        - Otro escritorio o no lo sé
+  - type: textarea
+    id: steps
+    attributes:
+      label: Pasos para reproducirlo
+      description: Indicá también si usaste el .deb o una instalación antigua por usuario.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Qué ocurrió y qué esperabas
+    validations:
+      required: true

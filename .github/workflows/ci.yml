@@ -1,0 +1,100 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ["v*.*.*"]
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: Code and package
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install development tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends desktop-file-utils appstream shellcheck python3-venv python3-gi python3-gi-cairo python3-pil gir1.2-gtk-3.0
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/tools"
+          "$RUNNER_TEMP/tools/bin/pip" install --only-binary=:all: -r .github/ci/requirements.txt
+          echo "$RUNNER_TEMP/tools/bin" >> "$GITHUB_PATH"
+      - name: Audit repository and workflows
+        run: |
+          .github/ci/check-tools.sh
+          zizmor --offline .github/workflows
+      - name: Check code
+        run: |
+          ruff check src tests
+          ruff format --check src tests
+          ty check --python /usr/bin/python3
+          npm exec --yes --ignore-scripts --package=@biomejs/biome@2.6.11 -- biome check extension tests/gnome/*.js biome.json
+          shellcheck -x build.sh install.sh packaging/captura-plus tests/*.sh tests/gnome/*.sh tests/gnome/isolated-sound .github/ci/*.sh
+      - name: Check reproducible Debian package
+        run: ./tests/package.sh
+
+  ubuntu:
+    name: Ubuntu ${{ matrix.version }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - version: "22.04"
+            image: ubuntu:22.04@sha256:b000e69a50ff940390233025e7a337fb8469b509e2334fa4d018ac30f3e18cdb
+          - version: "24.04"
+            image: ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
+          - version: "26.04"
+            image: ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5047710edd
+          - version: "26.10"
+            image: ubuntu:26.10@sha256:29ac5e68db830ab61b7d77c1ffdb78c73f0631de88a5d77bf4399868f64f38dd
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install, exercise and remove the package
+        env:
+          IMAGE: ${{ matrix.image }}
+        run: |
+          ./build.sh
+          docker run --rm --shm-size=512m --volume "$PWD:/source:ro" --workdir /source "$IMAGE" bash .github/ci/ubuntu.sh
+
+  release:
+    name: Publish tagged version
+    needs: [checks, ubuntu]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write # Create the release and upload the verified Debian package.
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate tag and build
+        run: |
+          test "$GITHUB_REF_NAME" = "v$(cat VERSION)"
+          ./build.sh
+          (cd dist && sha256sum --check SHA256SUMS)
+      - name: Create GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.deb dist/SHA256SUMS \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes \
+            --title "Captura + $GITHUB_REF_NAME" \
+            --notes "Instalá el .deb con APT y abrí Captura + desde Aplicaciones. Consultá el README para activar Impr Pant y migrar desde 0.1.x."

@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Informar una vulnerabilidad en privado
+    url: https://github.com/lvloper/captura-plus/security/advisories/new
+    about: Reservá los detalles para el canal privado.

@@ -1,0 +1,42 @@
+# shellcheck shell=bash
+# SPDX-License-Identifier: GPL-3.0-or-later
+set -e
+[ -n "$CAPTURA_TEST_HOME" ] && [ "$CAPTURA_TEST_HOME/run" = "$XDG_RUNTIME_DIR" ] && [ "$CAPTURA_TEST_HOME" = "$HOME" ] || exit 2
+export PULSE_SERVER=unix:$XDG_RUNTIME_DIR/pulse/native
+export PIPEWIRE_RUNTIME_DIR="$XDG_RUNTIME_DIR"
+export PIPEWIRE_REMOTE=pipewire-0
+export XDG_STATE_HOME="$HOME/.local/state"
+mkdir -p "$HOME/Videos" "$HOME/Pictures" "$HOME/.config"
+# shellcheck disable=SC2016 # XDG resolves $HOME when it reads this file.
+printf 'XDG_VIDEOS_DIR="$HOME/Videos"\nXDG_PICTURES_DIR="$HOME/Pictures"\n' > "$HOME/.config/user-dirs.dirs"
+pipewire >"$HOME/pwlog" 2>&1 & pw=$!
+for ((i=0; i<50; i++)); do [ -S "$XDG_RUNTIME_DIR/pipewire-0" ] && break; sleep .04; done
+if [ -f /usr/share/wireplumber/policy.conf ]; then
+    mkdir -p "$XDG_CONFIG_HOME/wireplumber/policy.lua.d"
+    echo -e "load_module(\"metadata\")\nload_module(\"default-nodes\")" > "$XDG_CONFIG_HOME/wireplumber/policy.lua.d/80-test.lua"
+    profile=(-c policy.conf)
+else
+    profile=(-p policy)
+fi
+wireplumber "${profile[@]}" >"$HOME/wplog" 2>&1 & wp=$!
+pipewire-pulse >"$HOME/pulselog" 2>&1 & pulse=$!
+trap 'kill "$wp" "$pulse" "$pw" 2>/dev/null || true' EXIT
+for ((i=0; i<50; i++)); do [ -S "$XDG_RUNTIME_DIR/pulse/native" ] && break; sleep .05; done
+pactl info | grep -F "$XDG_RUNTIME_DIR"
+pactl load-module module-null-sink sink_name=test_system rate=48000
+pactl load-module module-null-sink sink_name=test_mic_in rate=48000
+sleep .4
+pactl load-module module-remap-source source_name=test_mic master=test_mic_in.monitor
+sleep .4
+pactl set-default-sink test_system
+pactl set-default-source test_mic
+sleep .2
+pactl list short sources
+pactl get-default-source
+pactl get-default-sink
+[ "$(pactl get-default-source)" = test_mic ] && [ "$(pactl get-default-sink)" = test_system ] || exit 2
+ffmpeg -loglevel error -f lavfi -i 'sine=frequency=440:sample_rate=48000:duration=50' -ac 2 "$HOME/sys.wav"
+ffmpeg -loglevel error -f lavfi -i 'sine=frequency=880:sample_rate=48000:duration=50' -ac 2 "$HOME/mic.wav"
+paplay -d test_system "$HOME/sys.wav" >"$HOME/paplay1" 2>&1 &
+paplay -d test_mic_in "$HOME/mic.wav" >"$HOME/paplay2" 2>&1 &
+sleep .3

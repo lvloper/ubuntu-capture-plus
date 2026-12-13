@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+Name=Captura +
+GenericName=Screenshot editor
+GenericName[es]=Editor de capturas
+Comment=Annotate screenshots and set up the Print Screen shortcut
+Comment[es]=Editá capturas y activá la integración con Impr Pant
+Exec=captura-plus %f
+Icon=captura-plus
+Terminal=false
+Categories=Graphics;GTK;
+MimeType=image/png;
+Keywords[es]=captura;pantalla;anotaciones;grabar;audio;
+Keywords=screenshot;screen;annotate;record;audio;
+StartupNotify=true

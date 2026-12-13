@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SPDX-License-Identifier: CC0-1.0 -->
+<component type="desktop-application">
+  <id>io.github.lvloper.capturaplus</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Captura +</name>
+  <summary>Annotate screenshots and add audio to GNOME screen recordings</summary>
+  <summary xml:lang="es">Editá capturas y agregá audio a las grabaciones de GNOME</summary>
+  <developer id="io.github.lvloper">
+    <name>Captura + contributors</name>
+    <name xml:lang="es">Colaboradores de Captura +</name>
+  </developer>
+  <description>
+    <p>Draw arrows, highlight details and cover private text in a screenshot. Press Enter to copy the result or save a new PNG next to the original.</p>
+    <p xml:lang="es">Dibujá flechas, resaltá detalles y tapá texto privado en una captura. Presioná Enter para copiar el resultado o guardá otro PNG junto al original.</p>
+    <p>On supported GNOME desktops, turn editing on or off with the pencil next to the pointer and choose the audio source for screen recordings.</p>
+    <p xml:lang="es">En escritorios GNOME compatibles, activá la edición con el lápiz junto al cursor y elegí la fuente de audio para las grabaciones.</p>
+  </description>
+  <launchable type="desktop-id">captura-plus.desktop</launchable>
+  <provides>
+    <binary>captura-plus</binary>
+    <mediatype>image/png</mediatype>
+  </provides>
+  <url type="homepage">https://github.com/lvloper/captura-plus</url>
+  <url type="bugtracker">https://github.com/lvloper/captura-plus/issues</url>
+  <url type="help">https://github.com/lvloper/captura-plus/blob/main/docs/INSTALACION.md</url>
+  <url type="vcs-browser">https://github.com/lvloper/captura-plus</url>
+  <screenshots>
+    <screenshot type="default">
+      <caption>The annotation toolbar and a drawing over a sample screenshot</caption>
+      <caption xml:lang="es">La barra de herramientas y un dibujo sobre una captura de prueba</caption>
+      <image type="source" width="884" height="548">https://raw.githubusercontent.com/lvloper/captura-plus/main/docs/images/Editor.png</image>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="@VERSION@" date="2026-12-13"/>
+  </releases>
+  <content_rating type="oars-1.1"/>
+</component>
