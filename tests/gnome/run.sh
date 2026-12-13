@@ -46,7 +46,11 @@ echo "Resultados en $tmp"
 session() {
   timeout -k 5s 90s dbus-run-session -- bash session.sh "$1" "$2" 2>"$tmp/dblog" || {
     for log in log dblog pwlog wplog pulselog; do
-      if [ -e "$tmp/$log" ]; then tail -n 30 "$tmp/$log" >&2; fi
+      if [ -e "$tmp/$log" ]; then
+        # Shell shutdown messages can obscure the error that aborted startup.
+        if [ "$log" = log ]; then head -n 55 "$tmp/$log" >&2; fi
+        tail -n 30 "$tmp/$log" >&2
+      fi
     done
     exit 1
   }
