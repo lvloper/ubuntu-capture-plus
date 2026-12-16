@@ -2,6 +2,8 @@
 
 # Captura + for Ubuntu — Take and edit screenshots like you do on Mac and Windows
 
+[![Turn on the pencil in GNOME, capture a forest at sunrise, draw a line and add the word “Sunrise” in Captura +.](docs/demo/forest.webp)](docs/demo/forest.mp4)
+
 **I couldn’t believe Ubuntu didn’t already have this.** I had to open another app just to draw an arrow on a screenshot. All I wanted was to press **Print Screen**, mark something up and paste the result.
 
 So with help from **Astra 6.3**, I built **Captura +**, an extension for GNOME’s built-in screenshot tool. You can edit screenshots as soon as you take them and record your screen with system audio, your microphone or both.
@@ -9,8 +11,6 @@ So with help from **Astra 6.3**, I built **Captura +**, an extension for GNOME�
 > **Vibe-coded with AI** · Built quickly to solve a specific problem. Scope and limitations are documented below.
 
 **[Download for Ubuntu (.deb)](https://github.com/lvloper/ubuntu-capture-plus/releases/download/v0.2.1/captura-plus_0.2.1_all.deb)** · [Install](#install-on-ubuntu) · [Shortcuts](#keyboard-shortcuts) · [Compatibility](#ubuntu-and-gnome-compatibility)
-
-[![Captura + running on Ubuntu. A circle and an arrow point to the pencil that opens the editor after capture.](docs/demo/editor-en.gif)](docs/demo/demo.mp4)
 
 [Watch the 40-second demo](docs/demo/demo.mp4) · [English subtitles](docs/demo/demo.en.srt) · [Subtítulos en español](docs/demo/demo.es.srt)
 

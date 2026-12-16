@@ -2,6 +2,8 @@
 
 # Captura + para Ubuntu — Capturá y editá como en Mac y Windows
 
+[![Activá el lápiz en GNOME, capturá el bosque al amanecer, trazá una línea y agregá el texto «Sunrise» en Captura +.](docs/demo/forest.webp)](docs/demo/forest.mp4)
+
 **Nunca entendí cómo Ubuntu todavía no tenía esto.** Para dibujar una simple flecha en una captura tenía que abrir otro programa. Yo quería apretar **Impr Pant**, marcar algo y pegar la imagen.
 
 Así que, con la ayuda de **Astra 6.3**, creé **Captura +**, una extensión para el capturador de pantalla de GNOME. Ahora podés editar la captura apenas la sacás y grabar la pantalla con el sonido del sistema, tu micrófono o ambos.
@@ -9,8 +11,6 @@ Así que, con la ayuda de **Astra 6.3**, creé **Captura +**, una extensión par
 > **Vibe-coded con IA** · Creada rápidamente para resolver una necesidad concreta. El alcance y las limitaciones están documentados abajo.
 
 **[Descargar para Ubuntu (.deb)](https://github.com/lvloper/ubuntu-capture-plus/releases/download/v0.2.1/captura-plus_0.2.1_all.deb)** · [Instalación](#instalar-en-ubuntu) · [Atajos](#atajos-de-teclado) · [Compatibilidad](#compatibilidad-con-ubuntu-y-gnome)
-
-[![El editor de Captura + en Ubuntu. Un óvalo y una flecha señalan el lápiz que activa la edición al capturar.](docs/demo/editor.gif)](docs/demo/demo.mp4)
 
 [Ver la demo de 40 segundos](docs/demo/demo.mp4) · [Subtítulos en español](docs/demo/demo.es.srt) · [English subtitles](docs/demo/demo.en.srt)
 

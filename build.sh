@@ -29,9 +29,9 @@ install -Dm 644 docs/images/PrtSc.png "$root/usr/share/captura-plus/ejemplo.png"
 { cat packaging/copyright; printf "\n"; cat LICENSE; } >"$doc/copyright"
 ln -s copyright "$doc/LICENSE"
 install -m 644 CHANGELOG.md CONTRIBUTING.md SECURITY.md CODE_OF_CONDUCT.md "$doc/"
-# Keep stills and both languages offline without shipping the full video and GIF.
+# Keep stills and both languages offline without shipping the videos and animations.
 for readme in README.md README.es.md; do
-    sed -e '/docs\/demo\/demo\.mp4/d' -e '/docs\/demo\/editor\(-en\)\?\.gif/d' "$readme" >"$doc/$readme"
+    sed '/docs\/demo\/.*\.mp4/d' "$readme" >"$doc/$readme"
 done
 install -d "$root/usr/share/metainfo" "$root/usr/share/man/man1" "$root/usr/share/man/es/man1"
 metadata=io.github.lvloper.capturaplus.metainfo.xml
