@@ -71,7 +71,9 @@ jobs:
           IMAGE: ${{ matrix.image }}
         run: |
           ./build.sh
-          docker run --rm --shm-size=512m --volume "$PWD:/source:ro" --workdir /source "$IMAGE" bash .github/ci/ubuntu.sh
+          docker run --rm --shm-size=512m \
+            --volume /etc/ssl/certs/ca-certificates.crt:/runner-ca.crt:ro \
+            --volume "$PWD:/source:ro" --workdir /source "$IMAGE" bash .github/ci/ubuntu.sh
 
   release:
     name: Publish tagged version
