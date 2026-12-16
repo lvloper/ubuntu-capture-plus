@@ -64,6 +64,9 @@ def render(c, image, marks):
 
 class Editor(Gtk.Window):
     def __init__(self, path):
+        # Match the desktop entry on Wayland and X11 even when launched via Python.
+        GLib.set_prgname("captura-plus")
+        Gdk.set_program_class("captura-plus")
         super().__init__(title="Captura +", name="captura-editor")
         self.path = Path(path)
         self.image = cairo.ImageSurface.create_from_png(str(path))

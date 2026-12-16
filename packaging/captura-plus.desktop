@@ -7,6 +7,7 @@ Comment=Annotate screenshots and set up the Print Screen shortcut
 Comment[es]=Editá capturas y activá la integración con Impr Pant
 Exec=captura-plus %f
 Icon=captura-plus
+StartupWMClass=captura-plus
 Terminal=false
 Categories=Graphics;GTK;
 MimeType=image/png;
