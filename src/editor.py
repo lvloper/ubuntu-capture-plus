@@ -9,7 +9,7 @@ import gi
 
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
-from gi.repository import Gdk, GLib, Gtk  # ty: ignore[missing-module-member]
+from gi.repository import Gdk, Gio, GLib, Gtk  # ty: ignore[missing-module-member]
 
 from i18n import tr
 from toolbar import CSS, Toolbar
@@ -127,7 +127,7 @@ class Editor(Gtk.Window):
         if self.message_timer:
             GLib.source_remove(self.message_timer)
         Gtk.StyleContext.remove_provider_for_screen(self.get_screen(), self.css)
-        if Gtk.main_level():
+        if self.get_application() is None and Gtk.main_level():
             Gtk.main_quit()
 
     def show_message(self, message):
@@ -180,6 +180,7 @@ class Editor(Gtk.Window):
         text = ""
         if tool == "Texto":
             dialog = Gtk.Dialog(title=tr("Text", "Texto"), transient_for=self, modal=True)
+            dialog.set_destroy_with_parent(True)
             dialog.add_buttons(
                 tr("Cancel", "Cancelar"),
                 Gtk.ResponseType.CANCEL,
@@ -301,7 +302,26 @@ class Editor(Gtk.Window):
         return False
 
 
+class CaptureApplication(Gtk.Application):
+    """Route pencil captures to one process, independently of manually opened PNGs."""
+
+    def __init__(self):
+        super().__init__(
+            application_id="io.github.lvloper.capturaplus.Editor",
+            flags=Gio.ApplicationFlags.HANDLES_OPEN,
+        )
+
+    def do_open(self, files, _count, _hint):
+        # Load first so an unreadable capture leaves the previous editor intact.
+        previous = self.get_windows()
+        window = Editor(files[-1].get_path())
+        self.add_window(window)
+        for old in previous:
+            # Hidden windows finish transferring clipboard data on their own timer.
+            if old.get_visible():
+                old.destroy()
+
+
 if __name__ == "__main__":
     os.umask(0o077)
-    window = Editor(sys.argv[1])
-    Gtk.main()
+    sys.exit(CaptureApplication().run(sys.argv))

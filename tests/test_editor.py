@@ -8,7 +8,7 @@ from types import SimpleNamespace as Event
 from unittest.mock import patch
 
 from app import start_dialog
-from editor import Editor, Gdk, GLib, Gtk, cairo
+from editor import CaptureApplication, Editor, Gdk, Gio, GLib, Gtk, cairo
 from i18n import tr
 
 
@@ -49,6 +49,23 @@ class Tools(unittest.TestCase):
         self.window = Editor(self.path)
         self.bar = self.window.bar
         self.pump()
+
+    def test_capture_replaces_only_the_previous_pencil_editor(self):
+        app = CaptureApplication()
+        app.set_flags(app.get_flags() | Gio.ApplicationFlags.NON_UNIQUE)
+        app.register(None)
+        app.open([Gio.File.new_for_path(str(self.path))], "")
+        first = app.get_windows()[0]
+        second = self.path.with_name("segunda.png")
+        first.image.write_to_png(str(second))
+        app.open([Gio.File.new_for_path(str(second))], "")
+        current = app.get_windows()[0]
+        self.addCleanup(current.destroy)
+        self.assertEqual(app.get_windows(), [current])
+        self.assertEqual(current.path, second)
+        self.assertFalse(first.get_visible())
+        self.assertTrue(self.window.get_visible())
+        self.assertTrue(self.path.exists())
 
     def pump(self):
         loop = GLib.MainLoop()
